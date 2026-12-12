@@ -2,14 +2,23 @@
 
 An interactive, web-based Ohm's Law virtual physics experiment designed for Ethiopian secondary-school students.
 
-## Overview
+## Repository Layout
 
-VirtualLab enables students to construct and manipulate basic DC circuits, observe real-time instrument readings (ammeter and voltmeter), record measurements, plot voltage-current ($V$–$I$) graphs, determine resistance from graph slopes, and complete guided investigations and assessments.
+- `shared/` (`@virtuallab/shared`) — Shared TypeScript types and Zod validation schemas
+- `frontend/` (`@virtuallab/frontend`) — React, TypeScript, Vite, React Konva, Recharts
+- `backend/` (`@virtuallab/backend`) — Node.js, Express, TypeScript, MongoDB, Mongoose
+- `docs/` — Architecture and setup guides
 
-## Planned Repository Layout
+## Quick Start
 
-- `frontend/` — React, TypeScript, Vite, React Konva, Recharts
-- `backend/` — Node.js, Express, TypeScript, MongoDB, Mongoose, JWT
-- `shared/` — Shared TypeScript types and Zod validation schemas
+```powershell
+npm install
+npm run build
+npm run test
+```
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for commit and engineering conventions.
+## Documentation
+
+- [Architecture Overview](./docs/architecture.md)
+- [Development Setup](./docs/development-setup.md)
+- [Contributing & Conventions](./CONTRIBUTING.md)
