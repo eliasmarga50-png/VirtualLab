@@ -1,10 +1,9 @@
 import { createApp } from './app.js';
+import { loadEnv } from './config/env.js';
 
-const PORT = Number(process.env.PORT ?? 4000);
-const CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:5173';
+const env = loadEnv();
+const app = createApp(env.CORS_ORIGIN);
 
-const app = createApp(CORS_ORIGIN);
-
-app.listen(PORT, () => {
-  console.log(`VirtualLab backend listening on http://localhost:${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(`VirtualLab backend listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
 });
