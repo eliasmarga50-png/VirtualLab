@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build": "npm run build --workspace=@virtuallab/shared && npm run build --workspace=@virtuallab/backend && npm run build --workspace=@virtuallab/frontend",
-    "typecheck": "npm run typecheck --workspace=@virtuallab/shared && npm run typecheck --workspace=@virtuallab/frontend"
+    "typecheck": "npm run typecheck --workspace=@virtuallab/shared && npm run typecheck --workspace=@virtuallab/backend && npm run typecheck --workspace=@virtuallab/frontend"
   },
   "devDependencies": {
     "typescript": "^5.8.2"
