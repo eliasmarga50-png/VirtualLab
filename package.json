@@ -1,0 +1,21 @@
+{
+  "name": "virtuallab-ohms-law",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VirtualLab Ohm's Law virtual physics laboratory for Ethiopian secondary-school students",
+  "workspaces": [
+    "shared",
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@virtuallab/shared && npm run build --workspace=@virtuallab/backend && npm run build --workspace=@virtuallab/frontend",
+    "typecheck": "npm run typecheck --workspace=@virtuallab/shared"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

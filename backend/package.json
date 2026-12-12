@@ -1,0 +1,10 @@
+{
+  "name": "@virtuallab/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"Backend build pending Commit 4\"",
+    "typecheck": "echo \"Backend typecheck pending Commit 4\""
+  }
+}
