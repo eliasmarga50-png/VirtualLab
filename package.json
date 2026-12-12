@@ -16,7 +16,8 @@
     "typecheck": "npm run typecheck --workspace=@virtuallab/shared && npm run typecheck --workspace=@virtuallab/backend && npm run typecheck --workspace=@virtuallab/frontend",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspace=@virtuallab/shared && npm run test --workspace=@virtuallab/backend && npm run test --workspace=@virtuallab/frontend"
   },
   "devDependencies": {
     "@eslint/js": "^9.22.0",
