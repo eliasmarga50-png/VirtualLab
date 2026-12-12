@@ -1,5 +1,6 @@
 import { VIRTUALLAB_VERSION } from '@virtuallab/shared';
 import './App.css';
+import { OhmsLawCircuitBench } from './components/circuit/OhmsLawCircuitBench';
 
 export function App() {
   return (
@@ -13,13 +14,7 @@ export function App() {
       </header>
 
       <main className="app-main">
-        <section className="lab-placeholder" aria-label="Laboratory workspace">
-          <h2>Ohm&apos;s Law Experiment Workspace</h2>
-          <p>
-            Interactive circuit canvas, controls, instruments, and data analysis will be assembled
-            here.
-          </p>
-        </section>
+        <OhmsLawCircuitBench />
       </main>
     </div>
   );
