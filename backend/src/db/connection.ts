@@ -1,10 +1,6 @@
 import mongoose from 'mongoose';
 
-export type DatabaseConnectionState =
-  | 'disconnected'
-  | 'connected'
-  | 'connecting'
-  | 'disconnecting';
+export type DatabaseConnectionState = 'disconnected' | 'connected' | 'connecting' | 'disconnecting';
 
 const STATE_MAP: Record<number, DatabaseConnectionState> = {
   0: 'disconnected',

@@ -11,6 +11,7 @@ All commits follow the [Conventional Commits](https://www.conventionalcommits.or
 ```
 
 ### Types
+
 - `feat`: A new feature or capability
 - `fix`: A bug fix
 - `chore`: Tooling, repository setup, or maintenance
@@ -20,6 +21,7 @@ All commits follow the [Conventional Commits](https://www.conventionalcommits.or
 - `style`: Formatting or CSS/UI styling updates
 
 ### Common Scopes
+
 - `repo`: Root repository, workspace, and tooling
 - `shared`: Shared TypeScript contracts and Zod schemas
 - `frontend`: React + Vite client application

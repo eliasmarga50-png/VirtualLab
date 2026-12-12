@@ -23,5 +23,4 @@ const userSchema = new Schema<UserDocument>(
   { timestamps: true }
 );
 
-export const UserModel =
-  mongoose.models.User ?? mongoose.model<UserDocument>('User', userSchema);
+export const UserModel = mongoose.models.User ?? mongoose.model<UserDocument>('User', userSchema);

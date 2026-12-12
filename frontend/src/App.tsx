@@ -16,8 +16,8 @@ export function App() {
         <section className="lab-placeholder" aria-label="Laboratory workspace">
           <h2>Ohm&apos;s Law Experiment Workspace</h2>
           <p>
-            Interactive circuit canvas, controls, instruments, and data analysis will be
-            assembled here.
+            Interactive circuit canvas, controls, instruments, and data analysis will be assembled
+            here.
           </p>
         </section>
       </main>
