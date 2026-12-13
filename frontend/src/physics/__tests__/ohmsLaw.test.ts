@@ -30,9 +30,15 @@ describe('Ohm’s Law pure physics functions', () => {
   });
 
   it('validates bounds and flags zero resistance warning', () => {
-    expect(validateElectricalInputs({ voltageV: 12, resistanceOhm: 100, switchClosed: true }).valid).toBe(true);
-    expect(validateElectricalInputs({ voltageV: -2, resistanceOhm: 100, switchClosed: true }).valid).toBe(false);
-    expect(validateElectricalInputs({ voltageV: 30, resistanceOhm: 100, switchClosed: true }).valid).toBe(false);
+    expect(
+      validateElectricalInputs({ voltageV: 12, resistanceOhm: 100, switchClosed: true }).valid
+    ).toBe(true);
+    expect(
+      validateElectricalInputs({ voltageV: -2, resistanceOhm: 100, switchClosed: true }).valid
+    ).toBe(false);
+    expect(
+      validateElectricalInputs({ voltageV: 30, resistanceOhm: 100, switchClosed: true }).valid
+    ).toBe(false);
 
     const zeroRes = validateElectricalInputs({ voltageV: 6, resistanceOhm: 0, switchClosed: true });
     expect(zeroRes.valid).toBe(true);

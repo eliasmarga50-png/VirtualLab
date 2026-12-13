@@ -6,9 +6,7 @@ export interface ElectricalValidationResult {
   warnings: string[];
 }
 
-export function validateElectricalInputs(
-  params: ElectricalParameters
-): ElectricalValidationResult {
+export function validateElectricalInputs(params: ElectricalParameters): ElectricalValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -33,9 +31,7 @@ export function validateElectricalInputs(
       `Resistance must be between ${ELECTRICAL_BOUNDS.resistanceMinOhm} Ω and ${ELECTRICAL_BOUNDS.resistanceMaxOhm} Ω.`
     );
   } else if (params.resistanceOhm === 0) {
-    warnings.push(
-      'Zero resistance causes a short-circuit condition when the switch is closed.'
-    );
+    warnings.push('Zero resistance causes a short-circuit condition when the switch is closed.');
   }
 
   return {

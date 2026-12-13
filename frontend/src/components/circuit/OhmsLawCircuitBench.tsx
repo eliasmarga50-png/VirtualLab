@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import type { ElectricalParameters } from '@virtuallab/shared';
-import { evaluateCircuitState } from '../../circuit/circuitState';
 import {
   createDefaultOhmsLawSchematic,
   DEFAULT_ELECTRICAL_PARAMETERS,
 } from '../../circuit/defaultCircuit';
+import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { AmmeterNode } from './AmmeterNode';
 import { BatteryNode } from './BatteryNode';
 import { LabWorkspace } from './LabWorkspace';
@@ -18,17 +18,11 @@ export function OhmsLawCircuitBench() {
   const [params, setParams] = useState<ElectricalParameters>(DEFAULT_ELECTRICAL_PARAMETERS);
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
 
-  const evaluation = useMemo(() => evaluateCircuitState(schematic, params), [schematic, params]);
-
-  const currentA =
-    evaluation.isCurrentFlowing && params.resistanceOhm > 0
-      ? params.voltageV / params.resistanceOhm
-      : 0;
-  const voltmeterV = evaluation.isCurrentFlowing ? params.voltageV : 0;
+  const snapshot = useMemo(() => simulateOhmsLawCircuit(schematic, params), [schematic, params]);
 
   return (
     <LabWorkspace
-      statusLabel={evaluation.statusMessage}
+      statusLabel={snapshot.statusMessage}
       onSelectComponentType={(type) => {
         if (type === 'switch') {
           setParams((prev) => ({ ...prev, switchClosed: !prev.switchClosed }));
@@ -39,7 +33,7 @@ export function OhmsLawCircuitBench() {
         components={schematic.components}
         wires={schematic.wires}
         selectedTerminalId={selectedTerminalId}
-        energized={evaluation.isCurrentFlowing}
+        energized={snapshot.isCurrentFlowing}
         onSelectTerminal={(id) => setSelectedTerminalId((prev) => (prev === id ? null : id))}
       />
 
@@ -52,7 +46,7 @@ export function OhmsLawCircuitBench() {
                 key={component.id}
                 x={x}
                 y={y}
-                voltageV={params.voltageV}
+                voltageV={snapshot.sourceEmfV}
                 label={component.label}
               />
             );
@@ -62,7 +56,7 @@ export function OhmsLawCircuitBench() {
                 key={component.id}
                 x={x}
                 y={y}
-                resistanceOhm={params.resistanceOhm}
+                resistanceOhm={snapshot.reading.resistanceOhm}
                 label={component.label}
               />
             );
@@ -85,7 +79,7 @@ export function OhmsLawCircuitBench() {
                 key={component.id}
                 x={x}
                 y={y}
-                currentA={currentA}
+                currentA={snapshot.reading.currentA}
                 label={component.label}
               />
             );
@@ -95,7 +89,7 @@ export function OhmsLawCircuitBench() {
                 key={component.id}
                 x={x}
                 y={y}
-                voltageV={voltmeterV}
+                voltageV={snapshot.reading.voltageV}
                 label={component.label}
               />
             );
