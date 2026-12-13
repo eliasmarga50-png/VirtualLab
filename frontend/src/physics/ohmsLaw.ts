@@ -27,3 +27,20 @@ export function calculateCurrent(voltageV: number, resistanceOhm: number): numbe
   }
   return voltageV / resistanceOhm;
 }
+
+/**
+ * Calculates electrical resistance (R = V / I) in ohms.
+ * Safely returns null when current is 0 A to prevent division by zero.
+ */
+export function calculateResistance(voltageV: number, currentA: number): number | null {
+  if (!Number.isFinite(voltageV) || !Number.isFinite(currentA)) {
+    throw new RangeError('Voltage and current must be finite numbers.');
+  }
+  if (voltageV < 0 || currentA < 0) {
+    throw new RangeError('Voltage and current must be non-negative.');
+  }
+  if (currentA === 0) {
+    return null;
+  }
+  return voltageV / currentA;
+}
