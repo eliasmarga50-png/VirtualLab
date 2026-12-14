@@ -20,9 +20,7 @@ export function ConstantResistanceGuide({ onApplyParameters }: ConstantResistanc
             key={voltageV}
             type="button"
             className="control-btn"
-            onClick={() =>
-              onApplyParameters({ voltageV, resistanceOhm: 100, switchClosed: true })
-            }
+            onClick={() => onApplyParameters({ voltageV, resistanceOhm: 100, switchClosed: true })}
           >
             Set {voltageV} V, 100 Ω
           </button>

@@ -20,9 +20,7 @@ export function ConstantVoltageGuide({ onApplyParameters }: ConstantVoltageGuide
             key={resistanceOhm}
             type="button"
             className="control-btn"
-            onClick={() =>
-              onApplyParameters({ voltageV: 12, resistanceOhm, switchClosed: true })
-            }
+            onClick={() => onApplyParameters({ voltageV: 12, resistanceOhm, switchClosed: true })}
           >
             Set 12 V, {resistanceOhm} Ω
           </button>

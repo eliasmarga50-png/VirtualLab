@@ -4,9 +4,11 @@ import {
   createDefaultOhmsLawSchematic,
   DEFAULT_ELECTRICAL_PARAMETERS,
 } from '../../circuit/defaultCircuit';
+import { validateCircuitTopology } from '../../circuit/topology';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
+import { GuidedExperimentPanel } from '../guide/GuidedExperimentPanel';
 import { EducationalFeedbackBanner } from '../instruments/EducationalFeedbackBanner';
 import { LiveInstrumentsPanel } from '../instruments/LiveInstrumentsPanel';
 import { AmmeterNode } from './AmmeterNode';
@@ -39,6 +41,8 @@ export function OhmsLawCircuitBench() {
     () => simulateOhmsLawCircuit(schematic, effectiveParams),
     [schematic, effectiveParams]
   );
+
+  const topology = useMemo(() => validateCircuitTopology(schematic), [schematic]);
 
   function handleTogglePower() {
     if (poweredOn) {
@@ -169,6 +173,18 @@ export function OhmsLawCircuitBench() {
           }
         })}
       </LabWorkspace>
+
+      <GuidedExperimentPanel
+        topology={topology}
+        switchClosed={effectiveParams.switchClosed}
+        snapshot={snapshot}
+        onApplyParameters={(next) => {
+          setPoweredOn(true);
+          setStoredVoltageV(next.voltageV);
+          setValidationError(null);
+          setParams(next);
+        }}
+      />
     </div>
   );
 }

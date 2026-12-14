@@ -19,19 +19,17 @@ const PREDICTION_PROMPTS: readonly PredictionPrompt[] = [
       'Current stays the same (0.060 A)',
     ],
     correctIndex: 1,
-    explanation: 'By Ohm’s Law (I = V / R), current is directly proportional to voltage when R is constant.',
+    explanation:
+      'By Ohm’s Law (I = V / R), current is directly proportional to voltage when R is constant.',
   },
   {
     id: 'double-resistance',
     question:
       'If voltage stays constant at 12 V and you double resistance from 100 Ω to 200 Ω, what happens to the current?',
-    options: [
-      'Current is halved (0.060 A)',
-      'Current doubles (0.240 A)',
-      'Current drops to 0 A',
-    ],
+    options: ['Current is halved (0.060 A)', 'Current doubles (0.240 A)', 'Current drops to 0 A'],
     correctIndex: 0,
-    explanation: 'Current is inversely proportional to resistance (I = V / R): doubling R halves I.',
+    explanation:
+      'Current is inversely proportional to resistance (I = V / R): doubling R halves I.',
   },
 ];
 

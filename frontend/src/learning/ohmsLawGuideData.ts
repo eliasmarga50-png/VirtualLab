@@ -34,7 +34,8 @@ export const EQUIPMENT_DESCRIPTIONS: readonly EquipmentItem[] = [
     name: 'DC Power Supply / Battery',
     symbol: '+ / -',
     connectionType: 'Series power source',
-    purpose: 'Provides adjustable potential difference (0–24 V) to push charges around the circuit.',
+    purpose:
+      'Provides adjustable potential difference (0–24 V) to push charges around the circuit.',
   },
   {
     id: 'resistor',
@@ -55,7 +56,8 @@ export const EQUIPMENT_DESCRIPTIONS: readonly EquipmentItem[] = [
     name: 'Ammeter',
     symbol: 'A',
     connectionType: 'Connected in series',
-    purpose: 'Measures the rate of charge flow (electric current) in amperes (A) or milliamperes (mA).',
+    purpose:
+      'Measures the rate of charge flow (electric current) in amperes (A) or milliamperes (mA).',
   },
   {
     id: 'voltmeter',
@@ -67,8 +69,16 @@ export const EQUIPMENT_DESCRIPTIONS: readonly EquipmentItem[] = [
 ];
 
 export const GUIDED_STEPS: readonly GuidedStepDefinition[] = [
-  { id: 'intro', title: '1. Introduction & Objectives', summary: 'Review core concepts and goals.' },
-  { id: 'equipment', title: '2. Equipment & Assembly', summary: 'Verify series and parallel connections.' },
+  {
+    id: 'intro',
+    title: '1. Introduction & Objectives',
+    summary: 'Review core concepts and goals.',
+  },
+  {
+    id: 'equipment',
+    title: '2. Equipment & Assembly',
+    summary: 'Verify series and parallel connections.',
+  },
   { id: 'constant-r', title: '3. Constant Resistance', summary: 'Keep R fixed and vary V.' },
   { id: 'constant-v', title: '4. Constant Voltage', summary: 'Keep V fixed and vary R.' },
   { id: 'predict', title: '5. Predictions & Summary', summary: 'Test your understanding.' },
