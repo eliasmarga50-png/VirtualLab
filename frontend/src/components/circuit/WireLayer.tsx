@@ -10,9 +10,7 @@ export interface WireLayerProps {
   onSelectTerminal?: (terminalId: string) => void;
 }
 
-function getTerminalPositions(
-  components: readonly CircuitComponentNode[]
-): Map<string, Point2D> {
+function getTerminalPositions(components: readonly CircuitComponentNode[]): Map<string, Point2D> {
   const map = new Map<string, Point2D>();
   for (const component of components) {
     for (const terminal of component.terminals) {

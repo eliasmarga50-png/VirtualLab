@@ -38,7 +38,8 @@ export function evaluateCircuitState(
       status: 'short-circuit-warning',
       isCurrentFlowing: false,
       topology,
-      statusMessage: 'Zero resistance detected — increase resistance above 0 Ω to avoid a short circuit.',
+      statusMessage:
+        'Zero resistance detected — increase resistance above 0 Ω to avoid a short circuit.',
     };
   }
 

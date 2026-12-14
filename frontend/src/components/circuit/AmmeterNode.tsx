@@ -14,7 +14,16 @@ export function AmmeterNode({ x, y, currentA, label = 'Ammeter' }: AmmeterNodePr
       <Line points={[24, 0, 48, 0]} stroke="#1e293b" strokeWidth={3} />
 
       <Circle x={0} y={0} radius={24} fill="#ffffff" stroke="#1d4ed8" strokeWidth={2.5} />
-      <Text x={-12} y={-10} width={24} align="center" text="A" fontSize={18} fontStyle="bold" fill="#1d4ed8" />
+      <Text
+        x={-12}
+        y={-10}
+        width={24}
+        align="center"
+        text="A"
+        fontSize={18}
+        fontStyle="bold"
+        fill="#1d4ed8"
+      />
 
       <Text
         x={-54}
