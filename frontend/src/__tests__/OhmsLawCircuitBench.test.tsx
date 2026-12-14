@@ -26,7 +26,7 @@ describe('OhmsLawCircuitBench', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/Circuit closed/i);
     expect(screen.getByText(/Ammeter: 0.060 A/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Switch/i }));
+    await user.click(screen.getByRole('button', { name: /Circuit Switch/i }));
 
     expect(screen.getByRole('status')).toHaveTextContent(/Switch is open/i);
     expect(screen.getByText(/Ammeter: 0.000 A/i)).toBeInTheDocument();
