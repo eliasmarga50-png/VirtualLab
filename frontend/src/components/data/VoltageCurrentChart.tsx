@@ -1,14 +1,16 @@
 import type { MeasurementRecord } from '@virtuallab/shared';
 import {
   CartesianGrid,
+  ComposedChart,
   Label,
+  Line,
   ResponsiveContainer,
   Scatter,
-  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
+import { calculateLinearRegression } from '../../physics/graphAnalysis';
 
 export interface VoltageCurrentChartProps {
   records: readonly MeasurementRecord[];
@@ -23,17 +25,21 @@ export function VoltageCurrentChart({ records }: VoltageCurrentChartProps) {
     );
   }
 
+  const regression = calculateLinearRegression(records);
   const chartData = [...records]
     .sort((a, b) => a.currentA - b.currentA)
     .map((r) => ({
       currentA: Number(r.currentA.toFixed(4)),
       voltageV: Number(r.voltageV.toFixed(2)),
+      fittedV: regression
+        ? Number((regression.slopeOhm * r.currentA + regression.interceptV).toFixed(2))
+        : undefined,
     }));
 
   return (
     <div className="chart-container" aria-label="Voltage versus current graph">
       <ResponsiveContainer width="100%" height={280}>
-        <ScatterChart margin={{ top: 16, right: 24, bottom: 32, left: 20 }}>
+        <ComposedChart data={chartData} margin={{ top: 16, right: 24, bottom: 32, left: 20 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" />
           <XAxis type="number" dataKey="currentA" name="Current" unit=" A">
             <Label value="Current I (A)" offset={-18} position="insideBottom" />
@@ -44,11 +50,24 @@ export function VoltageCurrentChart({ records }: VoltageCurrentChartProps) {
           <Tooltip
             cursor={{ strokeDasharray: '3 3' }}
             formatter={(value: number, name: string) =>
-              name === 'Current' ? [`${value.toFixed(3)} A`, 'Current (I)'] : [`${value.toFixed(2)} V`, 'Voltage (V)']
+              name === 'Best-Fit Line'
+                ? [`${value.toFixed(2)} V`, name]
+                : [`${value.toFixed(2)} V`, 'Measured Voltage (V)']
             }
           />
-          <Scatter name="Measurements" data={chartData} fill="#1d4ed8" />
-        </ScatterChart>
+          <Scatter name="Measurements" dataKey="voltageV" fill="#1d4ed8" />
+          {regression && (
+            <Line
+              type="linear"
+              dataKey="fittedV"
+              name="Best-Fit Line"
+              stroke="#dc2626"
+              strokeWidth={2}
+              dot={false}
+              isAnimationActive={false}
+            />
+          )}
+        </ComposedChart>
       </ResponsiveContainer>
     </div>
   );
