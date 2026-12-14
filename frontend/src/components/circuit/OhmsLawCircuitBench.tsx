@@ -5,6 +5,7 @@ import {
   DEFAULT_ELECTRICAL_PARAMETERS,
 } from '../../circuit/defaultCircuit';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
+import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
 import { AmmeterNode } from './AmmeterNode';
 import { BatteryNode } from './BatteryNode';
 import { LabWorkspace } from './LabWorkspace';
@@ -16,85 +17,141 @@ import { WireLayer } from './WireLayer';
 export function OhmsLawCircuitBench() {
   const [schematic] = useState(createDefaultOhmsLawSchematic);
   const [params, setParams] = useState<ElectricalParameters>(DEFAULT_ELECTRICAL_PARAMETERS);
+  const [poweredOn, setPoweredOn] = useState(true);
+  const [storedVoltageV, setStoredVoltageV] = useState(DEFAULT_ELECTRICAL_PARAMETERS.voltageV);
+  const [validationError, setValidationError] = useState<string | null>(null);
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
 
-  const snapshot = useMemo(() => simulateOhmsLawCircuit(schematic, params), [schematic, params]);
+  const effectiveParams = useMemo<ElectricalParameters>(
+    () => ({
+      ...params,
+      voltageV: poweredOn ? params.voltageV : 0,
+    }),
+    [params, poweredOn]
+  );
+
+  const snapshot = useMemo(
+    () => simulateOhmsLawCircuit(schematic, effectiveParams),
+    [schematic, effectiveParams]
+  );
+
+  function handleTogglePower() {
+    if (poweredOn) {
+      setStoredVoltageV(params.voltageV);
+      setPoweredOn(false);
+    } else {
+      setParams((prev) => ({ ...prev, voltageV: storedVoltageV }));
+      setPoweredOn(true);
+    }
+  }
+
+  function handleReset() {
+    setParams(DEFAULT_ELECTRICAL_PARAMETERS);
+    setStoredVoltageV(DEFAULT_ELECTRICAL_PARAMETERS.voltageV);
+    setPoweredOn(true);
+    setValidationError(null);
+    setSelectedTerminalId(null);
+  }
 
   return (
-    <LabWorkspace
-      statusLabel={snapshot.statusMessage}
-      onSelectComponentType={(type) => {
-        if (type === 'switch') {
-          setParams((prev) => ({ ...prev, switchClosed: !prev.switchClosed }));
-        }
-      }}
-    >
-      <WireLayer
-        components={schematic.components}
-        wires={schematic.wires}
-        selectedTerminalId={selectedTerminalId}
-        energized={snapshot.isCurrentFlowing}
-        onSelectTerminal={(id) => setSelectedTerminalId((prev) => (prev === id ? null : id))}
+    <div className="ohms-law-bench">
+      <ExperimentControlsPanel
+        params={effectiveParams}
+        poweredOn={poweredOn}
+        validationError={validationError}
+        warnings={snapshot.warnings}
+        onChangeVoltage={(voltageV) => {
+          setStoredVoltageV(voltageV);
+          setParams((prev) => ({ ...prev, voltageV }));
+        }}
+        onChangeResistance={(resistanceOhm) => setParams((prev) => ({ ...prev, resistanceOhm }))}
+        onTogglePower={handleTogglePower}
+        onToggleSwitch={() => setParams((prev) => ({ ...prev, switchClosed: !prev.switchClosed }))}
+        onReset={handleReset}
+        onSelectPreset={(preset) => {
+          setPoweredOn(true);
+          setStoredVoltageV(preset.voltageV);
+          setValidationError(null);
+          setParams(preset);
+        }}
+        onValidationError={setValidationError}
       />
 
-      {schematic.components.map((component) => {
-        const { x, y } = component.position;
-        switch (component.type) {
-          case 'battery':
-            return (
-              <BatteryNode
-                key={component.id}
-                x={x}
-                y={y}
-                voltageV={snapshot.sourceEmfV}
-                label={component.label}
-              />
-            );
-          case 'resistor':
-            return (
-              <ResistorNode
-                key={component.id}
-                x={x}
-                y={y}
-                resistanceOhm={snapshot.reading.resistanceOhm}
-                label={component.label}
-              />
-            );
-          case 'switch':
-            return (
-              <SwitchNode
-                key={component.id}
-                x={x}
-                y={y}
-                closed={params.switchClosed}
-                label={component.label}
-                onToggle={() =>
-                  setParams((prev) => ({ ...prev, switchClosed: !prev.switchClosed }))
-                }
-              />
-            );
-          case 'ammeter':
-            return (
-              <AmmeterNode
-                key={component.id}
-                x={x}
-                y={y}
-                currentA={snapshot.reading.currentA}
-                label={component.label}
-              />
-            );
-          case 'voltmeter':
-            return (
-              <VoltmeterNode
-                key={component.id}
-                x={x}
-                y={y}
-                voltageV={snapshot.reading.voltageV}
-                label={component.label}
-              />
-            );
-        }
-      })}
-    </LabWorkspace>
+      <LabWorkspace
+        statusLabel={snapshot.statusMessage}
+        onSelectComponentType={(type) => {
+          if (type === 'switch') {
+            setParams((prev) => ({ ...prev, switchClosed: !prev.switchClosed }));
+          }
+        }}
+      >
+        <WireLayer
+          components={schematic.components}
+          wires={schematic.wires}
+          selectedTerminalId={selectedTerminalId}
+          energized={snapshot.isCurrentFlowing}
+          onSelectTerminal={(id) => setSelectedTerminalId((prev) => (prev === id ? null : id))}
+        />
+
+        {schematic.components.map((component) => {
+          const { x, y } = component.position;
+          switch (component.type) {
+            case 'battery':
+              return (
+                <BatteryNode
+                  key={component.id}
+                  x={x}
+                  y={y}
+                  voltageV={snapshot.sourceEmfV}
+                  label={component.label}
+                />
+              );
+            case 'resistor':
+              return (
+                <ResistorNode
+                  key={component.id}
+                  x={x}
+                  y={y}
+                  resistanceOhm={snapshot.reading.resistanceOhm}
+                  label={component.label}
+                />
+              );
+            case 'switch':
+              return (
+                <SwitchNode
+                  key={component.id}
+                  x={x}
+                  y={y}
+                  closed={effectiveParams.switchClosed}
+                  label={component.label}
+                  onToggle={() =>
+                    setParams((prev) => ({ ...prev, switchClosed: !prev.switchClosed }))
+                  }
+                />
+              );
+            case 'ammeter':
+              return (
+                <AmmeterNode
+                  key={component.id}
+                  x={x}
+                  y={y}
+                  currentA={snapshot.reading.currentA}
+                  label={component.label}
+                />
+              );
+            case 'voltmeter':
+              return (
+                <VoltmeterNode
+                  key={component.id}
+                  x={x}
+                  y={y}
+                  voltageV={snapshot.reading.voltageV}
+                  label={component.label}
+                />
+              );
+          }
+        })}
+      </LabWorkspace>
+    </div>
   );
 }
