@@ -1,13 +1,19 @@
 import { useMemo, useState } from 'react';
-import type { ElectricalParameters } from '@virtuallab/shared';
+import type { ElectricalParameters, MeasurementRecord } from '@virtuallab/shared';
 import {
   createDefaultOhmsLawSchematic,
   DEFAULT_ELECTRICAL_PARAMETERS,
 } from '../../circuit/defaultCircuit';
 import { validateCircuitTopology } from '../../circuit/topology';
+import {
+  createMeasurementRecord,
+  deleteMeasurementById,
+  updateMeasurementNote,
+} from '../../data/measurements';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
+import { DataAnalysisPanel } from '../data/DataAnalysisPanel';
 import { GuidedExperimentPanel } from '../guide/GuidedExperimentPanel';
 import { EducationalFeedbackBanner } from '../instruments/EducationalFeedbackBanner';
 import { LiveInstrumentsPanel } from '../instruments/LiveInstrumentsPanel';
@@ -27,6 +33,8 @@ export function OhmsLawCircuitBench() {
   const [storedVoltageV, setStoredVoltageV] = useState(DEFAULT_ELECTRICAL_PARAMETERS.voltageV);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
+  const [measurements, setMeasurements] = useState<MeasurementRecord[]>([]);
+  const [recordError, setRecordError] = useState<string | null>(null);
   const reducedMotion = usePrefersReducedMotion();
 
   const effectiveParams = useMemo<ElectricalParameters>(
@@ -60,6 +68,17 @@ export function OhmsLawCircuitBench() {
     setPoweredOn(true);
     setValidationError(null);
     setSelectedTerminalId(null);
+    setRecordError(null);
+  }
+
+  function handleRecordMeasurement() {
+    const attempt = createMeasurementRecord(snapshot);
+    if (attempt.error || !attempt.record) {
+      setRecordError(attempt.error);
+      return;
+    }
+    setRecordError(null);
+    setMeasurements((prev) => [...prev, attempt.record!]);
   }
 
   return (
@@ -183,6 +202,20 @@ export function OhmsLawCircuitBench() {
           setStoredVoltageV(next.voltageV);
           setValidationError(null);
           setParams(next);
+        }}
+      />
+
+      <DataAnalysisPanel
+        records={measurements}
+        recordError={recordError}
+        onRecord={handleRecordMeasurement}
+        onUpdateNote={(id, note) =>
+          setMeasurements((prev) => updateMeasurementNote(prev, id, note))
+        }
+        onDeleteRecord={(id) => setMeasurements((prev) => deleteMeasurementById(prev, id))}
+        onClearAll={() => {
+          setMeasurements([]);
+          setRecordError(null);
         }}
       />
     </div>
