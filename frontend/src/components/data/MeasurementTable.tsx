@@ -1,5 +1,6 @@
 import type { MeasurementRecord } from '@virtuallab/shared';
 import { formatCurrent, formatResistance, formatVoltage } from '../../physics/formatting';
+import { calculateExperimentalResistance } from '../../physics/graphAnalysis';
 
 export interface MeasurementTableProps {
   records: readonly MeasurementRecord[];
@@ -26,18 +27,22 @@ export function MeasurementTable({ records, onUpdateNote, onDelete }: Measuremen
             <th scope="col">Voltage (V)</th>
             <th scope="col">Current (A)</th>
             <th scope="col">Set R (Ω)</th>
+            <th scope="col">Calc R = V/I</th>
             <th scope="col">Note</th>
             <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
-          {records.map((record, index) => (
-            <tr key={record.id}>
-              <td>{index + 1}</td>
-              <td>{formatVoltage(record.voltageV)}</td>
-              <td>{formatCurrent(record.currentA)}</td>
-              <td>{formatResistance(record.resistanceOhm)}</td>
-              <td>
+          {records.map((record, index) => {
+            const calcR = calculateExperimentalResistance(record);
+            return (
+              <tr key={record.id}>
+                <td>{index + 1}</td>
+                <td>{formatVoltage(record.voltageV)}</td>
+                <td>{formatCurrent(record.currentA)}</td>
+                <td>{formatResistance(record.resistanceOhm)}</td>
+                <td>{calcR !== null ? formatResistance(calcR) : '—'}</td>
+                <td>
                 <input
                   type="text"
                   className="table-note-input"
@@ -58,7 +63,8 @@ export function MeasurementTable({ records, onUpdateNote, onDelete }: Measuremen
                 </button>
               </td>
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>
