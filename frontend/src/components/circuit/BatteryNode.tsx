@@ -31,10 +31,28 @@ export function BatteryNode({ x, y, voltageV, label = 'DC Battery' }: BatteryNod
 
       {/* Polarity badges */}
       <Circle x={-32} y={-16} radius={8} fill="#dbeafe" stroke="#1d4ed8" strokeWidth={1} />
-      <Text x={-40} y={-23} width={16} align="center" text="-" fontSize={13} fontStyle="bold" fill="#1d4ed8" />
+      <Text
+        x={-40}
+        y={-23}
+        width={16}
+        align="center"
+        text="-"
+        fontSize={13}
+        fontStyle="bold"
+        fill="#1d4ed8"
+      />
 
       <Circle x={32} y={-16} radius={8} fill="#fee2e2" stroke="#dc2626" strokeWidth={1} />
-      <Text x={24} y={-23} width={16} align="center" text="+" fontSize={13} fontStyle="bold" fill="#dc2626" />
+      <Text
+        x={24}
+        y={-23}
+        width={16}
+        align="center"
+        text="+"
+        fontSize={13}
+        fontStyle="bold"
+        fill="#dc2626"
+      />
 
       <Text
         x={-48}

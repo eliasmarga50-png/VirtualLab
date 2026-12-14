@@ -8,7 +8,10 @@ export interface EducationalFeedbackBannerProps {
 export function EducationalFeedbackBanner({ snapshot }: EducationalFeedbackBannerProps) {
   return (
     <aside className="controls-panel" aria-label="Physics explanation and ideal assumptions">
-      <div className="control-feedback" style={{ backgroundColor: '#eef2f6', border: '1px solid #cbd5e1' }}>
+      <div
+        className="control-feedback"
+        style={{ backgroundColor: '#eef2f6', border: '1px solid #cbd5e1' }}
+      >
         <strong>Physics Insight:</strong> {snapshot.educationalNote}
       </div>
 

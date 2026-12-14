@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Circle, Group, Line, Text } from 'react-konva';
 import { formatCurrent } from '../../physics/formatting';
 
@@ -9,7 +10,7 @@ export interface AmmeterNodeProps {
   label?: string;
 }
 
-export function AmmeterNode({
+export const AmmeterNode = memo(function AmmeterNode({
   x,
   y,
   currentA,
@@ -54,4 +55,4 @@ export function AmmeterNode({
       />
     </Group>
   );
-}
+});

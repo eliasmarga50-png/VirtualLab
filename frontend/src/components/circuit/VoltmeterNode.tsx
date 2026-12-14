@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ELECTRICAL_BOUNDS } from '@virtuallab/shared';
 import { Circle, Group, Line, Text } from 'react-konva';
 import { formatVoltage } from '../../physics/formatting';
@@ -10,7 +11,7 @@ export interface VoltmeterNodeProps {
   label?: string;
 }
 
-export function VoltmeterNode({
+export const VoltmeterNode = memo(function VoltmeterNode({
   x,
   y,
   voltageV,
@@ -55,4 +56,4 @@ export function VoltmeterNode({
       />
     </Group>
   );
-}
+});

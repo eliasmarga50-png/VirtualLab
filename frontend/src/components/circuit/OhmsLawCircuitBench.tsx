@@ -4,6 +4,7 @@ import {
   createDefaultOhmsLawSchematic,
   DEFAULT_ELECTRICAL_PARAMETERS,
 } from '../../circuit/defaultCircuit';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
 import { EducationalFeedbackBanner } from '../instruments/EducationalFeedbackBanner';
@@ -24,6 +25,7 @@ export function OhmsLawCircuitBench() {
   const [storedVoltageV, setStoredVoltageV] = useState(DEFAULT_ELECTRICAL_PARAMETERS.voltageV);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   const effectiveParams = useMemo<ElectricalParameters>(
     () => ({
@@ -104,6 +106,7 @@ export function OhmsLawCircuitBench() {
         <CurrentFlowLayer
           currentA={snapshot.reading.currentA}
           energized={snapshot.isCurrentFlowing}
+          reducedMotion={reducedMotion}
         />
 
         {schematic.components.map((component) => {
