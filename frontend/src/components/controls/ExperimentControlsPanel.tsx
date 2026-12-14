@@ -1,4 +1,5 @@
 import type { ElectricalParameters } from '@virtuallab/shared';
+import './ExperimentControls.css';
 import { PowerControl } from './PowerControl';
 import { PresetSelector } from './PresetSelector';
 import { ResetControl } from './ResetControl';
