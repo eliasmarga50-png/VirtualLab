@@ -6,6 +6,7 @@ import {
 } from '../../circuit/defaultCircuit';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
+import { EducationalFeedbackBanner } from '../instruments/EducationalFeedbackBanner';
 import { LiveInstrumentsPanel } from '../instruments/LiveInstrumentsPanel';
 import { AmmeterNode } from './AmmeterNode';
 import { BatteryNode } from './BatteryNode';
@@ -58,6 +59,8 @@ export function OhmsLawCircuitBench() {
   return (
     <div className="ohms-law-bench">
       <LiveInstrumentsPanel snapshot={snapshot} />
+
+      <EducationalFeedbackBanner snapshot={snapshot} />
 
       <ExperimentControlsPanel
         params={effectiveParams}
