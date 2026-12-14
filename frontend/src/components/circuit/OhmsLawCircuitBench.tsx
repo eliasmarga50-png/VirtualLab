@@ -6,8 +6,10 @@ import {
 } from '../../circuit/defaultCircuit';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
+import { LiveInstrumentsPanel } from '../instruments/LiveInstrumentsPanel';
 import { AmmeterNode } from './AmmeterNode';
 import { BatteryNode } from './BatteryNode';
+import { CurrentFlowLayer } from './CurrentFlowLayer';
 import { LabWorkspace } from './LabWorkspace';
 import { ResistorNode } from './ResistorNode';
 import { SwitchNode } from './SwitchNode';
@@ -55,6 +57,8 @@ export function OhmsLawCircuitBench() {
 
   return (
     <div className="ohms-law-bench">
+      <LiveInstrumentsPanel snapshot={snapshot} />
+
       <ExperimentControlsPanel
         params={effectiveParams}
         poweredOn={poweredOn}
@@ -90,7 +94,13 @@ export function OhmsLawCircuitBench() {
           wires={schematic.wires}
           selectedTerminalId={selectedTerminalId}
           energized={snapshot.isCurrentFlowing}
+          circuitStatus={snapshot.status}
           onSelectTerminal={(id) => setSelectedTerminalId((prev) => (prev === id ? null : id))}
+        />
+
+        <CurrentFlowLayer
+          currentA={snapshot.reading.currentA}
+          energized={snapshot.isCurrentFlowing}
         />
 
         {schematic.components.map((component) => {
@@ -113,6 +123,7 @@ export function OhmsLawCircuitBench() {
                   x={x}
                   y={y}
                   resistanceOhm={snapshot.reading.resistanceOhm}
+                  currentA={snapshot.reading.currentA}
                   label={component.label}
                 />
               );
