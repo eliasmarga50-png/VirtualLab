@@ -1,4 +1,4 @@
-import { Group, Line, Rect, Text } from 'react-konva';
+import { Circle, Group, Line, Rect, Text } from 'react-konva';
 
 export interface BatteryNodeProps {
   x: number;
@@ -29,8 +29,12 @@ export function BatteryNode({ x, y, voltageV, label = 'DC Battery' }: BatteryNod
       {/* Right terminal lead (+) */}
       <Line points={[10, 0, 48, 0]} stroke="#1e293b" strokeWidth={3} />
 
-      <Text x={-36} y={-22} text="-" fontSize={14} fontStyle="bold" fill="#1d4ed8" />
-      <Text x={24} y={-22} text="+" fontSize={14} fontStyle="bold" fill="#dc2626" />
+      {/* Polarity badges */}
+      <Circle x={-32} y={-16} radius={8} fill="#dbeafe" stroke="#1d4ed8" strokeWidth={1} />
+      <Text x={-40} y={-23} width={16} align="center" text="-" fontSize={13} fontStyle="bold" fill="#1d4ed8" />
+
+      <Circle x={32} y={-16} radius={8} fill="#fee2e2" stroke="#dc2626" strokeWidth={1} />
+      <Text x={24} y={-23} width={16} align="center" text="+" fontSize={13} fontStyle="bold" fill="#dc2626" />
 
       <Text
         x={-48}
