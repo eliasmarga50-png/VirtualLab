@@ -3,9 +3,11 @@ import { formatCurrent, formatResistance, formatVoltage } from '../../physics/fo
 
 export interface MeasurementTableProps {
   records: readonly MeasurementRecord[];
+  onUpdateNote?: (id: string, note: string) => void;
+  onDelete?: (id: string) => void;
 }
 
-export function MeasurementTable({ records }: MeasurementTableProps) {
+export function MeasurementTable({ records, onUpdateNote, onDelete }: MeasurementTableProps) {
   if (records.length === 0) {
     return (
       <p className="data-empty">
@@ -25,6 +27,7 @@ export function MeasurementTable({ records }: MeasurementTableProps) {
             <th scope="col">Current (A)</th>
             <th scope="col">Set R (Ω)</th>
             <th scope="col">Note</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -34,7 +37,26 @@ export function MeasurementTable({ records }: MeasurementTableProps) {
               <td>{formatVoltage(record.voltageV)}</td>
               <td>{formatCurrent(record.currentA)}</td>
               <td>{formatResistance(record.resistanceOhm)}</td>
-              <td>{record.note ?? '—'}</td>
+              <td>
+                <input
+                  type="text"
+                  className="table-note-input"
+                  aria-label={`Note for measurement ${index + 1}`}
+                  value={record.note ?? ''}
+                  placeholder="Add note..."
+                  onChange={(e) => onUpdateNote?.(record.id, e.target.value)}
+                />
+              </td>
+              <td>
+                <button
+                  type="button"
+                  className="table-delete-btn"
+                  aria-label={`Delete measurement ${index + 1}`}
+                  onClick={() => onDelete?.(record.id)}
+                >
+                  Delete
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>

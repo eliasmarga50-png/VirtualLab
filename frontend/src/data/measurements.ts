@@ -36,3 +36,21 @@ export function createMeasurementRecord(
 
   return { record: parsed.data, error: null };
 }
+
+export function updateMeasurementNote(
+  records: readonly MeasurementRecord[],
+  id: string,
+  note: string
+): MeasurementRecord[] {
+  const trimmed = note.trim();
+  return records.map((record) =>
+    record.id === id ? { ...record, note: trimmed ? trimmed : undefined } : record
+  );
+}
+
+export function deleteMeasurementById(
+  records: readonly MeasurementRecord[],
+  id: string
+): MeasurementRecord[] {
+  return records.filter((record) => record.id !== id);
+}
