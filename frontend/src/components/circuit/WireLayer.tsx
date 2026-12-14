@@ -1,3 +1,4 @@
+import type { CircuitStatus } from '@virtuallab/shared';
 import { Group, Line } from 'react-konva';
 import type { CircuitComponentNode, CircuitWire, Point2D } from '../../types/circuit';
 import { TerminalNode } from './TerminalNode';
@@ -7,6 +8,7 @@ export interface WireLayerProps {
   wires: readonly CircuitWire[];
   selectedTerminalId?: string | null;
   energized?: boolean;
+  circuitStatus?: CircuitStatus;
   onSelectTerminal?: (terminalId: string) => void;
 }
 
@@ -31,11 +33,19 @@ function buildOrthogonalPoints(from: Point2D, to: Point2D): number[] {
   return [from.x, from.y, midX, from.y, midX, to.y, to.x, to.y];
 }
 
+function getWireStroke(energized: boolean, status?: CircuitStatus): string {
+  if (status === 'short-circuit-warning') return '#dc2626';
+  if (energized) return '#d97706';
+  if (status === 'open-circuit') return '#64748b';
+  return '#334155';
+}
+
 export function WireLayer({
   components,
   wires,
   selectedTerminalId = null,
   energized = false,
+  circuitStatus,
   onSelectTerminal,
 }: WireLayerProps) {
   const positions = getTerminalPositions(components);
@@ -44,6 +54,9 @@ export function WireLayer({
     connectedIds.add(wire.fromTerminalId);
     connectedIds.add(wire.toTerminalId);
   }
+
+  const stroke = getWireStroke(energized, circuitStatus);
+  const dash = circuitStatus === 'open-circuit' ? [8, 6] : undefined;
 
   return (
     <Group>
@@ -57,10 +70,12 @@ export function WireLayer({
           <Line
             key={wire.id}
             points={buildOrthogonalPoints(from, to)}
-            stroke={energized ? '#d97706' : '#334155'}
-            strokeWidth={3}
+            stroke={stroke}
+            strokeWidth={energized ? 3.5 : 3}
+            dash={dash}
             lineCap="round"
             lineJoin="round"
+            listening={false}
           />
         );
       })}
