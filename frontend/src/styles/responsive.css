@@ -1,0 +1,48 @@
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-md) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.a11y-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.a11y-select {
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Touch-friendly 44px minimum hit targets on mobile/tablet */
+@media (max-width: 768px) {
+  .control-btn,
+  .guided-tab,
+  .lab-palette-item,
+  .preset-select,
+  .numeric-input {
+    min-height: 44px;
+  }
+
+  .lab-canvas-stage {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
