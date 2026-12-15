@@ -13,6 +13,7 @@
   },
   "scripts": {
     "build": "npm run build --workspace=@virtuallab/shared && npm run build --workspace=@virtuallab/backend && npm run build --workspace=@virtuallab/frontend",
+    "start": "npm run start --workspace=@virtuallab/backend",
     "typecheck": "npm run typecheck --workspace=@virtuallab/shared && npm run typecheck --workspace=@virtuallab/backend && npm run typecheck --workspace=@virtuallab/frontend",
     "lint": "eslint .",
     "format": "prettier --write .",
