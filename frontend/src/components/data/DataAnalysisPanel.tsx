@@ -1,9 +1,18 @@
+import { lazy, Suspense } from 'react';
 import type { MeasurementRecord } from '@virtuallab/shared';
-import { downloadExportFile, measurementsToCsv, measurementsToJson } from '../../data/exportData';
+import {
+  downloadExportFile,
+  measurementsToCsv,
+  measurementsToJson,
+} from '../../data/exportData';
 import './DataAnalysis.css';
 import { GraphSlopeSummary } from './GraphSlopeSummary';
 import { MeasurementTable } from './MeasurementTable';
-import { VoltageCurrentChart } from './VoltageCurrentChart';
+
+const VoltageCurrentChart = lazy(async () => {
+  const mod = await import('./VoltageCurrentChart');
+  return { default: mod.VoltageCurrentChart };
+});
 
 export interface DataAnalysisPanelProps {
   records: readonly MeasurementRecord[];
@@ -76,7 +85,9 @@ export function DataAnalysisPanel({
       )}
 
       <MeasurementTable records={records} onUpdateNote={onUpdateNote} onDelete={onDeleteRecord} />
-      <VoltageCurrentChart records={records} />
+      <Suspense fallback={<p className="data-empty">Loading graph...</p>}>
+        <VoltageCurrentChart records={records} />
+      </Suspense>
       <GraphSlopeSummary records={records} />
     </section>
   );
