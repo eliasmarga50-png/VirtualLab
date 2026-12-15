@@ -55,11 +55,7 @@ export function LabWorkspace({
           </span>
         </div>
 
-        <div
-          className="lab-canvas-stage"
-          role="img"
-          aria-label={`Circuit diagram: ${statusLabel}`}
-        >
+        <div className="lab-canvas-stage" role="img" aria-label={`Circuit diagram: ${statusLabel}`}>
           <Stage width={width} height={height}>
             <Layer>
               <Rect x={0} y={0} width={width} height={height} fill="#f8fafc" />

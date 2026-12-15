@@ -9,7 +9,8 @@ function escapeCsvField(value: string): string {
 }
 
 export function measurementsToCsv(records: readonly MeasurementRecord[]): string {
-  const header = 'Index,Voltage_V,Current_A,SetResistance_Ohm,CalculatedResistance_Ohm,RecordedAt,Note';
+  const header =
+    'Index,Voltage_V,Current_A,SetResistance_Ohm,CalculatedResistance_Ohm,RecordedAt,Note';
   const rows = records.map((record, index) => {
     const calcR = calculateExperimentalResistance(record);
     return [

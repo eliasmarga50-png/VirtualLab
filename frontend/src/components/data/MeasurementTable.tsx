@@ -43,26 +43,26 @@ export function MeasurementTable({ records, onUpdateNote, onDelete }: Measuremen
                 <td>{formatResistance(record.resistanceOhm)}</td>
                 <td>{calcR !== null ? formatResistance(calcR) : '—'}</td>
                 <td>
-                <input
-                  type="text"
-                  className="table-note-input"
-                  aria-label={`Note for measurement ${index + 1}`}
-                  value={record.note ?? ''}
-                  placeholder="Add note..."
-                  onChange={(e) => onUpdateNote?.(record.id, e.target.value)}
-                />
-              </td>
-              <td>
-                <button
-                  type="button"
-                  className="table-delete-btn"
-                  aria-label={`Delete measurement ${index + 1}`}
-                  onClick={() => onDelete?.(record.id)}
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
+                  <input
+                    type="text"
+                    className="table-note-input"
+                    aria-label={`Note for measurement ${index + 1}`}
+                    value={record.note ?? ''}
+                    placeholder="Add note..."
+                    onChange={(e) => onUpdateNote?.(record.id, e.target.value)}
+                  />
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    className="table-delete-btn"
+                    aria-label={`Delete measurement ${index + 1}`}
+                    onClick={() => onDelete?.(record.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
             );
           })}
         </tbody>
