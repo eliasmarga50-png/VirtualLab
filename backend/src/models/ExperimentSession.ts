@@ -1,4 +1,4 @@
-import mongoose, { Schema, type Document, type Types } from 'mongoose';
+import mongoose, { Schema, type Document, type Model, type Types } from 'mongoose';
 import type { AssessmentResult, ExperimentMode, MeasurementRecord } from '@virtuallab/shared';
 
 export interface ExperimentSessionDocument extends Document {
@@ -53,6 +53,6 @@ const experimentSessionSchema = new Schema<ExperimentSessionDocument>(
 
 experimentSessionSchema.index({ userId: 1, updatedAt: -1 });
 
-export const ExperimentSessionModel =
-  mongoose.models.ExperimentSession ??
+export const ExperimentSessionModel: Model<ExperimentSessionDocument> =
+  (mongoose.models.ExperimentSession as Model<ExperimentSessionDocument> | undefined) ??
   mongoose.model<ExperimentSessionDocument>('ExperimentSession', experimentSessionSchema);
