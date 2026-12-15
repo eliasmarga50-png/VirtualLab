@@ -51,7 +51,11 @@ export function AssessmentPanel({
           <button type="button" className="control-btn control-btn-active" onClick={handleSubmit}>
             Submit Assessment
           </button>
-          <button type="button" className="control-btn control-btn-secondary" onClick={handleRetake}>
+          <button
+            type="button"
+            className="control-btn control-btn-secondary"
+            onClick={handleRetake}
+          >
             Retake
           </button>
         </div>

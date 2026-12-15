@@ -42,7 +42,9 @@ export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBen
   const [validationError, setValidationError] = useState<string | null>(null);
   const [initialProgress] = useState(() => loadLocalProgress());
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
-  const [measurements, setMeasurements] = useState<MeasurementRecord[]>(initialProgress.measurements);
+  const [measurements, setMeasurements] = useState<MeasurementRecord[]>(
+    initialProgress.measurements
+  );
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
     initialProgress.completedStepIds
   );
