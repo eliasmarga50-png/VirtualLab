@@ -26,7 +26,11 @@ import { SwitchNode } from './SwitchNode';
 import { VoltmeterNode } from './VoltmeterNode';
 import { WireLayer } from './WireLayer';
 
-export function OhmsLawCircuitBench() {
+export interface OhmsLawCircuitBenchProps {
+  reducedMotionOverride?: boolean;
+}
+
+export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBenchProps) {
   const [schematic] = useState(createDefaultOhmsLawSchematic);
   const [params, setParams] = useState<ElectricalParameters>(DEFAULT_ELECTRICAL_PARAMETERS);
   const [poweredOn, setPoweredOn] = useState(true);
@@ -35,7 +39,8 @@ export function OhmsLawCircuitBench() {
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
   const [measurements, setMeasurements] = useState<MeasurementRecord[]>([]);
   const [recordError, setRecordError] = useState<string | null>(null);
-  const reducedMotion = usePrefersReducedMotion();
+  const osReducedMotion = usePrefersReducedMotion();
+  const reducedMotion = reducedMotionOverride ?? osReducedMotion;
 
   const effectiveParams = useMemo<ElectricalParameters>(
     () => ({
