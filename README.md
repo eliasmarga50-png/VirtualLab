@@ -5,9 +5,9 @@ An interactive, web-based Ohm's Law virtual physics experiment designed for Ethi
 ## Repository Layout
 
 - `shared/` (`@virtuallab/shared`) — Shared TypeScript types and Zod validation schemas
-- `frontend/` (`@virtuallab/frontend`) — React, TypeScript, Vite, React Konva, Recharts
-- `backend/` (`@virtuallab/backend`) — Node.js, Express, TypeScript, MongoDB, Mongoose
-- `docs/` — Architecture and setup guides
+- `frontend/` (`@virtuallab/frontend`) — React, TypeScript, Vite, React Konva, Recharts SPA
+- `backend/` (`@virtuallab/backend`) — Node.js, Express, TypeScript, MongoDB, Mongoose, JWT API
+- `docs/` — Architecture, setup, deployment, and release guides
 
 ## Quick Start
 
@@ -21,4 +21,6 @@ npm run test
 
 - [Architecture Overview](./docs/architecture.md)
 - [Development Setup](./docs/development-setup.md)
+- [Production Deployment](./docs/deployment.md)
+- [Release Acceptance Criteria](./docs/release-checklist.md)
 - [Contributing & Conventions](./CONTRIBUTING.md)

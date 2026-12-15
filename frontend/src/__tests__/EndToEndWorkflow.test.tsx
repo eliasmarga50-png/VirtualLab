@@ -5,8 +5,12 @@ import type { ReactNode } from 'react';
 import { App } from '../App';
 
 vi.mock('react-konva', () => ({
-  Stage: ({ children }: { children?: ReactNode }) => <div data-testid="konva-stage">{children}</div>,
-  Layer: ({ children }: { children?: ReactNode }) => <div data-testid="konva-layer">{children}</div>,
+  Stage: ({ children }: { children?: ReactNode }) => (
+    <div data-testid="konva-stage">{children}</div>
+  ),
+  Layer: ({ children }: { children?: ReactNode }) => (
+    <div data-testid="konva-layer">{children}</div>
+  ),
   Group: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   Rect: () => <div />,
   Line: () => <div />,

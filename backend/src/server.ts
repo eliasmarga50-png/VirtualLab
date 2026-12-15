@@ -9,7 +9,10 @@ async function bootstrap(): Promise<void> {
     await connectDatabase(env.MONGODB_URI);
     console.log('Connected to MongoDB');
   } catch (err) {
-    console.warn('MongoDB unavailable at startup; persistence routes will retry when connected.', err);
+    console.warn(
+      'MongoDB unavailable at startup; persistence routes will retry when connected.',
+      err
+    );
   }
 
   const app = createApp(env.CORS_ORIGIN);

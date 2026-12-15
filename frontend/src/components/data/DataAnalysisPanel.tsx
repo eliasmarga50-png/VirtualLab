@@ -1,10 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { MeasurementRecord } from '@virtuallab/shared';
-import {
-  downloadExportFile,
-  measurementsToCsv,
-  measurementsToJson,
-} from '../../data/exportData';
+import { downloadExportFile, measurementsToCsv, measurementsToJson } from '../../data/exportData';
 import './DataAnalysis.css';
 import { GraphSlopeSummary } from './GraphSlopeSummary';
 import { MeasurementTable } from './MeasurementTable';

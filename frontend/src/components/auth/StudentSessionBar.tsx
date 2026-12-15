@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import type {
-  AssessmentResult,
-  MeasurementRecord,
-  UserProfile,
-} from '@virtuallab/shared';
+import type { AssessmentResult, MeasurementRecord, UserProfile } from '@virtuallab/shared';
 import { apiClient } from '../../api/client';
 
 export interface StudentSessionBarProps {
@@ -62,12 +58,18 @@ export function StudentSessionBar({
     <section className="controls-panel" aria-label="Student account and cloud sync">
       <div className="data-header">
         <strong>
-          {user ? `Student: ${user.fullName} (Grade ${user.gradeLevel})` : 'Guest Lab Mode (Offline-Ready)'}
+          {user
+            ? `Student: ${user.fullName} (Grade ${user.gradeLevel})`
+            : 'Guest Lab Mode (Offline-Ready)'}
         </strong>
 
         {user ? (
           <div className="data-actions">
-            <button type="button" className="control-btn control-btn-active" onClick={handleSyncSession}>
+            <button
+              type="button"
+              className="control-btn control-btn-active"
+              onClick={handleSyncSession}
+            >
               Save to Cloud
             </button>
             <button
