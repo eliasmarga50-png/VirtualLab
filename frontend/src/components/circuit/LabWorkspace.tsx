@@ -50,10 +50,16 @@ export function LabWorkspace({
       <div className="lab-canvas-card">
         <div className="lab-canvas-header">
           <h2>Interactive Circuit Bench</h2>
-          <span role="status">{statusLabel}</span>
+          <span role="status" aria-live="polite">
+            {statusLabel}
+          </span>
         </div>
 
-        <div className="lab-canvas-stage">
+        <div
+          className="lab-canvas-stage"
+          role="img"
+          aria-label={`Circuit diagram: ${statusLabel}`}
+        >
           <Stage width={width} height={height}>
             <Layer>
               <Rect x={0} y={0} width={width} height={height} fill="#f8fafc" />

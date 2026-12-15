@@ -1,4 +1,5 @@
 import type { ElectricalParameters } from '@virtuallab/shared';
+import { useI18n } from '../../i18n/I18nContext';
 import './ExperimentControls.css';
 import { PowerControl } from './PowerControl';
 import { PresetSelector } from './PresetSelector';
@@ -34,9 +35,11 @@ export function ExperimentControlsPanel({
   onSelectPreset,
   onValidationError,
 }: ExperimentControlsPanelProps) {
+  const { t } = useI18n();
+
   return (
-    <section className="controls-panel" aria-label="Experiment controls">
-      <h2>Experiment Controls</h2>
+    <section className="controls-panel" aria-label={t.controlsTitle}>
+      <h2>{t.controlsTitle}</h2>
 
       <div className="controls-grid">
         <VoltageControl
