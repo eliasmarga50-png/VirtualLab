@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import type { ElectricalParameters, MeasurementRecord } from '@virtuallab/shared';
+import { useEffect, useMemo, useState } from 'react';
+import type { AssessmentResult, ElectricalParameters, MeasurementRecord } from '@virtuallab/shared';
 import {
   createDefaultOhmsLawSchematic,
   DEFAULT_ELECTRICAL_PARAMETERS,
@@ -11,7 +11,10 @@ import {
   updateMeasurementNote,
 } from '../../data/measurements';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { GUIDED_STEPS } from '../../learning/ohmsLawGuideData';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
+import { loadLocalProgress, saveLocalProgress } from '../../storage/localProgress';
+import { AssessmentPanel } from '../assessment/AssessmentPanel';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
 import { ConceptGlossary } from '../accessibility/ConceptGlossary';
 import { DataAnalysisPanel } from '../data/DataAnalysisPanel';
@@ -37,11 +40,26 @@ export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBen
   const [poweredOn, setPoweredOn] = useState(true);
   const [storedVoltageV, setStoredVoltageV] = useState(DEFAULT_ELECTRICAL_PARAMETERS.voltageV);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [initialProgress] = useState(() => loadLocalProgress());
   const [selectedTerminalId, setSelectedTerminalId] = useState<string | null>(null);
-  const [measurements, setMeasurements] = useState<MeasurementRecord[]>([]);
+  const [measurements, setMeasurements] = useState<MeasurementRecord[]>(initialProgress.measurements);
+  const [completedStepIds, setCompletedStepIds] = useState<string[]>(
+    initialProgress.completedStepIds
+  );
+  const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | undefined>(
+    initialProgress.assessmentResult
+  );
   const [recordError, setRecordError] = useState<string | null>(null);
   const osReducedMotion = usePrefersReducedMotion();
   const reducedMotion = reducedMotionOverride ?? osReducedMotion;
+
+  useEffect(() => {
+    saveLocalProgress({
+      measurements,
+      completedStepIds,
+      assessmentResult,
+    });
+  }, [measurements, completedStepIds, assessmentResult]);
 
   const effectiveParams = useMemo<ElectricalParameters>(
     () => ({
@@ -203,6 +221,8 @@ export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBen
         topology={topology}
         switchClosed={effectiveParams.switchClosed}
         snapshot={snapshot}
+        completedStepIds={completedStepIds}
+        onCompletedStepsChange={setCompletedStepIds}
         onApplyParameters={(next) => {
           setPoweredOn(true);
           setStoredVoltageV(next.voltageV);
@@ -223,6 +243,14 @@ export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBen
           setMeasurements([]);
           setRecordError(null);
         }}
+      />
+
+      <AssessmentPanel
+        completedStepsCount={completedStepIds.length}
+        totalStepsCount={GUIDED_STEPS.length}
+        measurements={measurements}
+        savedResult={assessmentResult}
+        onSaveResult={setAssessmentResult}
       />
 
       <ConceptGlossary />

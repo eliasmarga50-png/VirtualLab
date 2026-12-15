@@ -18,6 +18,8 @@ export interface GuidedExperimentPanelProps {
   topology: TopologyValidationResult;
   switchClosed: boolean;
   snapshot: SimulationSnapshot;
+  completedStepIds?: readonly string[];
+  onCompletedStepsChange?: (stepIds: string[]) => void;
   onApplyParameters: (params: ElectricalParameters) => void;
 }
 
@@ -25,16 +27,22 @@ export function GuidedExperimentPanel({
   topology,
   switchClosed,
   snapshot,
+  completedStepIds,
+  onCompletedStepsChange,
   onApplyParameters,
 }: GuidedExperimentPanelProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [completedIds, setCompletedIds] = useState<string[]>([]);
+  const [internalCompletedIds, setInternalCompletedIds] = useState<string[]>([]);
+  const completedIds = completedStepIds ?? internalCompletedIds;
 
   const activeStep = GUIDED_STEPS[activeIndex] ?? GUIDED_STEPS[0]!;
   const progressPercent = Math.round((completedIds.length / GUIDED_STEPS.length) * 100);
 
   function markCompleted(stepId: string) {
-    setCompletedIds((prev) => (prev.includes(stepId) ? prev : [...prev, stepId]));
+    if (completedIds.includes(stepId)) return;
+    const next = [...completedIds, stepId];
+    setInternalCompletedIds(next);
+    onCompletedStepsChange?.(next);
   }
 
   return (
