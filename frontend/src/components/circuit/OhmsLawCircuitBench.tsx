@@ -15,6 +15,7 @@ import { GUIDED_STEPS } from '../../learning/ohmsLawGuideData';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { loadLocalProgress, saveLocalProgress } from '../../storage/localProgress';
 import { AssessmentPanel } from '../assessment/AssessmentPanel';
+import { StudentSessionBar } from '../auth/StudentSessionBar';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
 import { ConceptGlossary } from '../accessibility/ConceptGlossary';
 import { DataAnalysisPanel } from '../data/DataAnalysisPanel';
@@ -109,6 +110,12 @@ export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBen
 
   return (
     <div className="ohms-law-bench">
+      <StudentSessionBar
+        measurements={measurements}
+        completedStepsCount={completedStepIds.length}
+        assessmentResult={assessmentResult}
+      />
+
       <LiveInstrumentsPanel snapshot={snapshot} />
 
       <EducationalFeedbackBanner snapshot={snapshot} />
