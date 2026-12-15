@@ -1,4 +1,5 @@
 import { useI18n } from '../../i18n/I18nContext';
+import { ETHIOPIAN_EDUCATIONAL_EXAMPLES } from '../../learning/ethiopianExamples';
 
 interface ConceptItem {
   term: string;
@@ -47,6 +48,17 @@ export function ConceptGlossary() {
               <span className="equipment-symbol">{concept.symbol}</span>
             </div>
             <p>{concept.explanation}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3>Everyday Ethiopian Examples</h3>
+      <div className="equipment-grid">
+        {ETHIOPIAN_EDUCATIONAL_EXAMPLES.map((example) => (
+          <article key={example.id} className="equipment-card">
+            <strong>{example.title}</strong>
+            <p>{example.scenario}</p>
+            <span className="equipment-connection">{example.calculation}</span>
           </article>
         ))}
       </div>

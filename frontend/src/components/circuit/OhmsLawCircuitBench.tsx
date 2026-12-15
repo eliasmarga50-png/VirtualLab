@@ -13,6 +13,7 @@ import {
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { simulateOhmsLawCircuit } from '../../physics/simulationEngine';
 import { ExperimentControlsPanel } from '../controls/ExperimentControlsPanel';
+import { ConceptGlossary } from '../accessibility/ConceptGlossary';
 import { DataAnalysisPanel } from '../data/DataAnalysisPanel';
 import { GuidedExperimentPanel } from '../guide/GuidedExperimentPanel';
 import { EducationalFeedbackBanner } from '../instruments/EducationalFeedbackBanner';
@@ -223,6 +224,8 @@ export function OhmsLawCircuitBench({ reducedMotionOverride }: OhmsLawCircuitBen
           setRecordError(null);
         }}
       />
+
+      <ConceptGlossary />
     </div>
   );
 }
