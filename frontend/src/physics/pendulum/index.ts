@@ -9,3 +9,8 @@ export const PENDULUM_BOUNDS = {
   angleMaxDeg: 60,
   smallAngleLimitDeg: 15,
 } as const;
+
+export * from './equations';
+export * from './simulation';
+export * from './types';
+export * from './validation';
