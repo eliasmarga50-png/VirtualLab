@@ -1,4 +1,5 @@
 import { PENDULUM_BOUNDS } from './index';
+import type { PendulumParameters, PendulumValidationResult } from './types';
 
 export function validatePendulumLength(lengthM: number): string | null {
   if (!Number.isFinite(lengthM) || lengthM <= 0) {
@@ -43,4 +44,31 @@ export function validateInitialAngle(initialAngleDeg: number): {
     };
   }
   return { error: null, warning: null };
+}
+
+export function validatePendulumParameters(
+  params: PendulumParameters
+): PendulumValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  const lengthErr = validatePendulumLength(params.lengthM);
+  if (lengthErr) errors.push(lengthErr);
+
+  const gravityErr = validateGravity(params.gravityMs2);
+  if (gravityErr) errors.push(gravityErr);
+
+  const angleCheck = validateInitialAngle(params.initialAngleDeg);
+  if (angleCheck.error) errors.push(angleCheck.error);
+  if (angleCheck.warning) warnings.push(angleCheck.warning);
+
+  if (!Number.isFinite(params.timeS) || params.timeS < 0) {
+    errors.push('Simulation time must be a finite, non-negative number.');
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  };
 }
