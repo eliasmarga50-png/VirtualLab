@@ -19,3 +19,28 @@ export function validateGravity(gravityMs2: number): string | null {
   }
   return null;
 }
+
+export function validateInitialAngle(initialAngleDeg: number): {
+  error: string | null;
+  warning: string | null;
+} {
+  if (!Number.isFinite(initialAngleDeg)) {
+    return { error: 'Initial angular displacement must be a finite number.', warning: null };
+  }
+  if (
+    initialAngleDeg < PENDULUM_BOUNDS.angleMinDeg ||
+    initialAngleDeg > PENDULUM_BOUNDS.angleMaxDeg
+  ) {
+    return {
+      error: `Initial angle must be between ${PENDULUM_BOUNDS.angleMinDeg}° and ${PENDULUM_BOUNDS.angleMaxDeg}°.`,
+      warning: null,
+    };
+  }
+  if (Math.abs(initialAngleDeg) > PENDULUM_BOUNDS.smallAngleLimitDeg) {
+    return {
+      error: null,
+      warning: `Angles above ${PENDULUM_BOUNDS.smallAngleLimitDeg}° exceed the small-angle approximation (sin θ ≈ θ), making T = 2π√(L/g) less accurate.`,
+    };
+  }
+  return { error: null, warning: null };
+}
