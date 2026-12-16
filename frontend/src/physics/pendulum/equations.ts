@@ -79,3 +79,13 @@ export function calculateHorizontalPositionM(lengthM: number, angleRad: number):
   }
   return lengthM * Math.sin(angleRad);
 }
+
+/**
+ * Calculates vertical bob distance y = L * cos(theta) in metres below the pivot.
+ */
+export function calculateVerticalPositionM(lengthM: number, angleRad: number): number {
+  if (!Number.isFinite(lengthM) || !Number.isFinite(angleRad) || lengthM <= 0) {
+    throw new RangeError('Length must be positive and angle finite.');
+  }
+  return lengthM * Math.cos(angleRad);
+}
