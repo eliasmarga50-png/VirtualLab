@@ -12,6 +12,7 @@ export const PENDULUM_BOUNDS = {
 
 export * from './assumptions';
 export * from './equations';
+export * from './formatting';
 export * from './simulation';
 export * from './types';
 export * from './validation';
