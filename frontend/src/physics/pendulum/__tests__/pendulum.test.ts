@@ -8,7 +8,17 @@ import {
   calculateTheoreticalPeriod,
   calculateVerticalPositionM,
   evaluatePendulumAtTime,
+  formatAngleDeg,
+  formatAngleRad,
+  formatAngularFrequency,
+  formatFrequencyHz,
+  formatLengthM,
+  formatPeriodS,
+  IDEAL_PENDULUM_ASSUMPTIONS,
+  PENDULUM_BOUNDS,
+  SMALL_ANGLE_APPROXIMATION_NOTE,
   STANDARD_GRAVITY_MS2,
+  validatePendulumParameters,
 } from '../index';
 
 describe('Simple Pendulum mathematical calculations', () => {
@@ -41,8 +51,14 @@ describe('Simple Pendulum mathematical calculations', () => {
       timeS: 0,
     });
     expect(start.angleDeg).toBeCloseTo(10, 6);
-    expect(start.bobPosition.xM).toBeCloseTo(calculateHorizontalPositionM(lengthM, start.angleRad), 6);
-    expect(start.bobPosition.yM).toBeCloseTo(calculateVerticalPositionM(lengthM, start.angleRad), 6);
+    expect(start.bobPosition.xM).toBeCloseTo(
+      calculateHorizontalPositionM(lengthM, start.angleRad),
+      6
+    );
+    expect(start.bobPosition.yM).toBeCloseTo(
+      calculateVerticalPositionM(lengthM, start.angleRad),
+      6
+    );
     expect(start.bobPosition.xM).toBeGreaterThan(0);
 
     // At t = T / 4, bob crosses equilibrium (angle = 0, x = 0, y = L)
@@ -72,5 +88,46 @@ describe('Simple Pendulum mathematical calculations', () => {
     expect(() => calculateTheoreticalPeriod(-1, STANDARD_GRAVITY_MS2)).toThrow(RangeError);
     expect(() => calculateAngularFrequency(1, Number.NaN)).toThrow(RangeError);
     expect(() => calculateAngularDisplacementRad(10, 3, -0.1)).toThrow(RangeError);
+  });
+
+  it('validates parameter bounds and emits small-angle warning above 15 degrees', () => {
+    const validSmall = validatePendulumParameters({
+      lengthM: 1.5,
+      initialAngleDeg: 10,
+      gravityMs2: STANDARD_GRAVITY_MS2,
+      timeS: 0,
+    });
+    expect(validSmall.valid).toBe(true);
+    expect(validSmall.errors).toHaveLength(0);
+    expect(validSmall.warnings).toHaveLength(0);
+
+    const largeAngle = validatePendulumParameters({
+      lengthM: 1.5,
+      initialAngleDeg: 30,
+      gravityMs2: STANDARD_GRAVITY_MS2,
+      timeS: 0,
+    });
+    expect(largeAngle.valid).toBe(true);
+    expect(largeAngle.warnings).toHaveLength(1);
+
+    const invalid = validatePendulumParameters({
+      lengthM: 0,
+      initialAngleDeg: PENDULUM_BOUNDS.angleMaxDeg + 5,
+      gravityMs2: -9.8,
+      timeS: -1,
+    });
+    expect(invalid.valid).toBe(false);
+    expect(invalid.errors).toHaveLength(4);
+  });
+
+  it('formats pendulum quantities with SI units and exposes ideal assumptions', () => {
+    expect(formatLengthM(1.5)).toBe('1.50 m');
+    expect(formatPeriodS(2.0061)).toBe('2.006 s');
+    expect(formatFrequencyHz(0.5)).toBe('0.500 Hz');
+    expect(formatAngularFrequency(3.1321)).toBe('3.132 rad/s');
+    expect(formatAngleDeg(15)).toBe('15.0°');
+    expect(formatAngleRad(0.2618)).toBe('0.262 rad');
+    expect(SMALL_ANGLE_APPROXIMATION_NOTE).toContain('±15°');
+    expect(IDEAL_PENDULUM_ASSUMPTIONS.length).toBeGreaterThanOrEqual(4);
   });
 });
