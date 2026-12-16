@@ -33,3 +33,39 @@ export function calculateFrequency(periodS: number): number {
   }
   return 1 / periodS;
 }
+
+export function degreesToRadians(degrees: number): number {
+  if (!Number.isFinite(degrees)) {
+    throw new RangeError('Angle in degrees must be finite.');
+  }
+  return (degrees * Math.PI) / 180;
+}
+
+export function radiansToDegrees(radians: number): number {
+  if (!Number.isFinite(radians)) {
+    throw new RangeError('Angle in radians must be finite.');
+  }
+  return (radians * 180) / Math.PI;
+}
+
+/**
+ * Idealized small-angle simple harmonic motion: theta(t) = theta_0 * cos(omega * t).
+ */
+export function calculateAngularDisplacementRad(
+  initialAngleDeg: number,
+  angularFrequencyRadS: number,
+  timeS: number
+): number {
+  if (
+    !Number.isFinite(initialAngleDeg) ||
+    !Number.isFinite(angularFrequencyRadS) ||
+    !Number.isFinite(timeS)
+  ) {
+    throw new RangeError('Angular displacement inputs must be finite numbers.');
+  }
+  if (timeS < 0 || angularFrequencyRadS <= 0) {
+    throw new RangeError('Time must be non-negative and angular frequency strictly positive.');
+  }
+  const initialAngleRad = degreesToRadians(initialAngleDeg);
+  return initialAngleRad * Math.cos(angularFrequencyRadS * timeS);
+}
