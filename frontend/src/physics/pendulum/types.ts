@@ -8,3 +8,36 @@ export interface PendulumParameters {
   /** Elapsed simulation time in seconds (t >= 0). */
   timeS: number;
 }
+
+export interface PendulumPosition {
+  /** Horizontal offset from pivot in metres (positive = right). */
+  xM: number;
+  /** Vertical distance below pivot in metres (positive = downward). */
+  yM: number;
+}
+
+export interface PendulumMetrics {
+  periodS: number;
+  frequencyHz: number;
+  angularFrequencyRadS: number;
+}
+
+export interface PendulumSimulationState {
+  timeS: number;
+  angleRad: number;
+  angleDeg: number;
+  bobPosition: PendulumPosition;
+  metrics: PendulumMetrics;
+}
+
+export interface PendulumValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface IdealPendulumAssumption {
+  id: string;
+  title: string;
+  description: string;
+}
