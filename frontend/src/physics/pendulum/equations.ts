@@ -23,3 +23,13 @@ export function calculateAngularFrequency(lengthM: number, gravityMs2: number): 
   }
   return Math.sqrt(gravityMs2 / lengthM);
 }
+
+/**
+ * Calculates oscillation frequency f = 1 / T in hertz (Hz).
+ */
+export function calculateFrequency(periodS: number): number {
+  if (!Number.isFinite(periodS) || periodS <= 0) {
+    throw new RangeError('Period must be a finite, strictly positive number.');
+  }
+  return 1 / periodS;
+}
