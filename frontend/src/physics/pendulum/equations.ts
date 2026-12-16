@@ -69,3 +69,13 @@ export function calculateAngularDisplacementRad(
   const initialAngleRad = degreesToRadians(initialAngleDeg);
   return initialAngleRad * Math.cos(angularFrequencyRadS * timeS);
 }
+
+/**
+ * Calculates horizontal bob offset x = L * sin(theta) in metres (positive = right of pivot).
+ */
+export function calculateHorizontalPositionM(lengthM: number, angleRad: number): number {
+  if (!Number.isFinite(lengthM) || !Number.isFinite(angleRad) || lengthM <= 0) {
+    throw new RangeError('Length must be positive and angle finite.');
+  }
+  return lengthM * Math.sin(angleRad);
+}
