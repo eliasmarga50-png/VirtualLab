@@ -7,6 +7,7 @@ export interface PendulumSimulationControlsProps {
   onPause: () => void;
   onResume: () => void;
   onReset: () => void;
+  onRepeat: () => void;
 }
 
 export function PendulumSimulationControls({
@@ -16,6 +17,7 @@ export function PendulumSimulationControls({
   onPause,
   onResume,
   onReset,
+  onRepeat,
 }: PendulumSimulationControlsProps) {
   return (
     <div className="controls-actions">
@@ -44,6 +46,14 @@ export function PendulumSimulationControls({
           Resume
         </button>
       )}
+      <button
+        type="button"
+        className="control-btn"
+        disabled={!canStart}
+        onClick={onRepeat}
+      >
+        Repeat
+      </button>
       <button type="button" className="control-btn control-btn-secondary" onClick={onReset}>
         Reset
       </button>
