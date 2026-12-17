@@ -10,12 +10,14 @@ import {
 export interface PendulumMeasurementPanelProps {
   lengthM: number;
   initialAngleDeg: number;
+  elapsedTimeS: number;
   metrics: PendulumMetrics;
 }
 
 export function PendulumMeasurementPanel({
   lengthM,
   initialAngleDeg,
+  elapsedTimeS,
   metrics,
 }: PendulumMeasurementPanelProps) {
   return (
@@ -48,6 +50,12 @@ export function PendulumMeasurementPanel({
           <span className="instrument-subvalue">
             Initial angle θ₀ = {formatAngleDeg(initialAngleDeg)}
           </span>
+        </div>
+
+        <div className="instrument-card">
+          <span className="instrument-label">Elapsed Time (t)</span>
+          <strong className="instrument-value">{formatPeriodS(elapsedTimeS)}</strong>
+          <span className="instrument-subvalue">Simulation stopwatch</span>
         </div>
       </div>
     </section>
