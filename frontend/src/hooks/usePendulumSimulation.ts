@@ -44,8 +44,12 @@ export function usePendulumSimulation(): UsePendulumSimulationResult {
     }
 
     let frameId = 0;
-    const tick = () => {
-      setTimeS((prev) => prev + 1 / 60);
+    let lastTimestamp = performance.now();
+
+    const tick = (now: number) => {
+      const dtS = Math.min(0.1, Math.max(0, (now - lastTimestamp) / 1000));
+      lastTimestamp = now;
+      setTimeS((prev) => prev + dtS);
       frameId = requestAnimationFrame(tick);
     };
 
