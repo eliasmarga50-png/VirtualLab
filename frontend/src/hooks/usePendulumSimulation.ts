@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PendulumSimulationStatus } from '../components/pendulum/PendulumSimulationControls';
 
 export interface UsePendulumSimulationResult {
@@ -14,48 +14,61 @@ export interface UsePendulumSimulationResult {
 export function usePendulumSimulation(): UsePendulumSimulationResult {
   const [status, setStatus] = useState<PendulumSimulationStatus>('idle');
   const [timeS, setTimeS] = useState(0);
+  const frameIdRef = useRef<number | null>(null);
+
+  const stopLoop = useCallback(() => {
+    if (frameIdRef.current !== null) {
+      cancelAnimationFrame(frameIdRef.current);
+      frameIdRef.current = null;
+    }
+  }, []);
 
   const start = useCallback(() => {
+    stopLoop();
     setTimeS(0);
     setStatus('running');
-  }, []);
+  }, [stopLoop]);
 
   const pause = useCallback(() => {
+    stopLoop();
     setStatus('paused');
-  }, []);
+  }, [stopLoop]);
 
   const resume = useCallback(() => {
     setStatus('running');
   }, []);
 
   const reset = useCallback(() => {
+    stopLoop();
     setStatus('idle');
     setTimeS(0);
-  }, []);
+  }, [stopLoop]);
 
   const repeat = useCallback(() => {
+    stopLoop();
     setTimeS(0);
     setStatus('running');
-  }, []);
+  }, [stopLoop]);
 
   useEffect(() => {
     if (status !== 'running') {
+      stopLoop();
       return;
     }
 
-    let frameId = 0;
     let lastTimestamp = performance.now();
 
     const tick = (now: number) => {
       const dtS = Math.min(0.1, Math.max(0, (now - lastTimestamp) / 1000));
       lastTimestamp = now;
       setTimeS((prev) => prev + dtS);
-      frameId = requestAnimationFrame(tick);
+      frameIdRef.current = requestAnimationFrame(tick);
     };
 
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [status]);
+    stopLoop();
+    frameIdRef.current = requestAnimationFrame(tick);
+    return stopLoop;
+  }, [status, stopLoop]);
 
   return { status, timeS, start, pause, resume, reset, repeat };
 }
