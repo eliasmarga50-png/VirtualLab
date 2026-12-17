@@ -11,6 +11,7 @@ export interface PendulumMeasurementPanelProps {
   lengthM: number;
   initialAngleDeg: number;
   elapsedTimeS: number;
+  completedOscillations: number;
   metrics: PendulumMetrics;
   experimentalPeriodS?: number | null;
 }
@@ -19,6 +20,7 @@ export function PendulumMeasurementPanel({
   lengthM,
   initialAngleDeg,
   elapsedTimeS,
+  completedOscillations,
   metrics,
   experimentalPeriodS = null,
 }: PendulumMeasurementPanelProps) {
@@ -63,6 +65,12 @@ export function PendulumMeasurementPanel({
           <span className="instrument-label">Elapsed Time (t)</span>
           <strong className="instrument-value">{formatPeriodS(elapsedTimeS)}</strong>
           <span className="instrument-subvalue">Simulation stopwatch</span>
+        </div>
+
+        <div className="instrument-card">
+          <span className="instrument-label">Completed Oscillations</span>
+          <strong className="instrument-value">{completedOscillations}</strong>
+          <span className="instrument-subvalue">Full cycles only</span>
         </div>
 
         <div className="instrument-card">
