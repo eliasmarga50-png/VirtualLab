@@ -51,6 +51,22 @@ export function usePendulumSimulation(): UsePendulumSimulationResult {
   }, [stopLoop]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    const onVisibilityChange = () => {
+      if (document.hidden && status === 'running') {
+        stopLoop();
+        setStatus('paused');
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [status, stopLoop]);
+
+  useEffect(() => {
     if (status !== 'running') {
       stopLoop();
       return;
