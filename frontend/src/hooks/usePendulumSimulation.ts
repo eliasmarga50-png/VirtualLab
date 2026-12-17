@@ -11,7 +11,7 @@ export interface UsePendulumSimulationResult {
   repeat: () => void;
 }
 
-export function usePendulumSimulation(): UsePendulumSimulationResult {
+export function usePendulumSimulation(reducedMotion = false): UsePendulumSimulationResult {
   const [status, setStatus] = useState<PendulumSimulationStatus>('idle');
   const [timeS, setTimeS] = useState(0);
   const frameIdRef = useRef<number | null>(null);
@@ -72,6 +72,13 @@ export function usePendulumSimulation(): UsePendulumSimulationResult {
       return;
     }
 
+    if (reducedMotion) {
+      const intervalId = window.setInterval(() => {
+        setTimeS((prev) => prev + 0.25);
+      }, 250);
+      return () => window.clearInterval(intervalId);
+    }
+
     let lastTimestamp = performance.now();
 
     const tick = (now: number) => {
@@ -84,7 +91,7 @@ export function usePendulumSimulation(): UsePendulumSimulationResult {
     stopLoop();
     frameIdRef.current = requestAnimationFrame(tick);
     return stopLoop;
-  }, [status, stopLoop]);
+  }, [status, reducedMotion, stopLoop]);
 
   return { status, timeS, start, pause, resume, reset, repeat };
 }

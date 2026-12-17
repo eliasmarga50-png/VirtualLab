@@ -29,7 +29,7 @@ export function SimplePendulumExperiment({ reducedMotion }: ExperimentEntryProps
     typeof window !== 'undefined' ? window.innerWidth : 1024
   );
 
-  const simulation = usePendulumSimulation();
+  const simulation = usePendulumSimulation(reducedMotion);
 
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth);
