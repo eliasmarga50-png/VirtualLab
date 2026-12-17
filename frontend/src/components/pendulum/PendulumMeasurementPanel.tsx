@@ -12,6 +12,7 @@ export interface PendulumMeasurementPanelProps {
   initialAngleDeg: number;
   elapsedTimeS: number;
   metrics: PendulumMetrics;
+  experimentalPeriodS?: number | null;
 }
 
 export function PendulumMeasurementPanel({
@@ -19,10 +20,13 @@ export function PendulumMeasurementPanel({
   initialAngleDeg,
   elapsedTimeS,
   metrics,
+  experimentalPeriodS = null,
 }: PendulumMeasurementPanelProps) {
   return (
     <section className="controls-panel" aria-label="Pendulum measurements and results">
-      <h2>Pendulum Measurements</h2>
+      <h2>Pendulum Measurements &amp; Results</h2>
+
+      <h3>Theoretical Values</h3>
       <div className="instruments-panel">
         <div className="instrument-card">
           <span className="instrument-label">Theoretical Period (T)</span>
@@ -51,11 +55,22 @@ export function PendulumMeasurementPanel({
             Initial angle θ₀ = {formatAngleDeg(initialAngleDeg)}
           </span>
         </div>
+      </div>
 
+      <h3>Experimental Measurements</h3>
+      <div className="instruments-panel">
         <div className="instrument-card">
           <span className="instrument-label">Elapsed Time (t)</span>
           <strong className="instrument-value">{formatPeriodS(elapsedTimeS)}</strong>
           <span className="instrument-subvalue">Simulation stopwatch</span>
+        </div>
+
+        <div className="instrument-card">
+          <span className="instrument-label">Experimental Period (T_exp)</span>
+          <strong className="instrument-value">
+            {experimentalPeriodS !== null ? formatPeriodS(experimentalPeriodS) : 'Pending'}
+          </strong>
+          <span className="instrument-subvalue">Complete ≥ 1 full cycle</span>
         </div>
       </div>
     </section>
