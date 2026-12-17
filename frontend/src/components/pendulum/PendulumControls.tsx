@@ -1,10 +1,12 @@
-import { PENDULUM_BOUNDS } from '../../physics/pendulum';
+import { PENDULUM_BOUNDS, type PendulumValidationResult } from '../../physics/pendulum';
 import { NumericParameterInput } from '../controls/NumericParameterInput';
 
 export interface PendulumControlsProps {
   lengthM: number;
   initialAngleDeg: number;
   disabled?: boolean;
+  validationError?: string | null;
+  validation?: PendulumValidationResult;
   onChangeLength: (lengthM: number) => void;
   onChangeAngle: (angleDeg: number) => void;
   onValidationError?: (message: string | null) => void;
