@@ -1,3 +1,5 @@
+import { SMALL_ANGLE_APPROXIMATION_NOTE } from '../../physics/pendulum';
+
 export function PendulumEducationalNotes() {
   return (
     <section className="controls-panel" aria-label="Pendulum physics explanations and assumptions">
@@ -19,6 +21,11 @@ export function PendulumEducationalNotes() {
             gravity pulls the bob back faster, shortening the period; weaker gravity (such as on the
             Moon) makes the pendulum swing more slowly.
           </p>
+        </article>
+
+        <article className="equipment-card">
+          <strong>Small-Angle Approximation</strong>
+          <p>{SMALL_ANGLE_APPROXIMATION_NOTE}</p>
         </article>
       </div>
     </section>
