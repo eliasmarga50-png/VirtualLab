@@ -1,33 +1,42 @@
 /**
- * Counts completed full oscillations using consistent equilibrium-crossing detection.
- * For theta(t) = theta_0 * cos(omega * t) released from rest at t = 0:
- * equilibrium (theta = 0) is crossed at t = (2k + 1) * T / 4.
- * Two equilibrium crossings (out and back) equal one full oscillation cycle.
+ * Returns true if the pendulum crossed vertical equilibrium (theta = 0)
+ * between two consecutive angle samples.
+ */
+export function detectEquilibriumCrossing(prevAngleRad: number, nextAngleRad: number): boolean {
+  if (!Number.isFinite(prevAngleRad) || !Number.isFinite(nextAngleRad)) {
+    return false;
+  }
+  return (prevAngleRad > 0 && nextAngleRad <= 0) || (prevAngleRad < 0 && nextAngleRad >= 0);
+}
+
+/**
+ * Counts only fully completed oscillation cycles (never incomplete cycles).
+ * One full oscillation corresponds to two equilibrium crossings and a return
+ * to the initial release side at t = k * T.
  */
 export function countCompletedOscillations(elapsedTimeS: number, periodS: number): number {
-  if (!Number.isFinite(elapsedTimeS) || !Number.isFinite(periodS) || elapsedTimeS <= 0 || periodS <= 0) {
+  if (
+    !Number.isFinite(elapsedTimeS) ||
+    !Number.isFinite(periodS) ||
+    elapsedTimeS <= 0 ||
+    periodS <= 0
+  ) {
     return 0;
   }
-
-  const crossings = Math.floor((2 * elapsedTimeS) / periodS + 0.5);
-  return Math.floor(crossings / 2);
+  return Math.floor(elapsedTimeS / periodS + 1e-9);
 }
 
 /**
  * Calculates experimental period T_exp = elapsedTimeS / completedOscillations.
- * Returns null if no full oscillation has been completed yet.
+ * Returns null if fewer than 1 full oscillation has been completed.
  */
 export function calculateExperimentalPeriod(
   elapsedTimeS: number,
   completedOscillations: number
 ): number | null {
-  if (
-    !Number.isFinite(elapsedTimeS) ||
-    !Number.isFinite(completedOscillations) ||
-    elapsedTimeS <= 0 ||
-    completedOscillations < 1
-  ) {
+  const wholeCycles = Math.floor(completedOscillations);
+  if (!Number.isFinite(elapsedTimeS) || elapsedTimeS <= 0 || wholeCycles < 1) {
     return null;
   }
-  return elapsedTimeS / completedOscillations;
+  return elapsedTimeS / wholeCycles;
 }
