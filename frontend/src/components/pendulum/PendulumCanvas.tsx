@@ -1,5 +1,10 @@
 import { Arc, Circle, Group, Layer, Line, Rect, Stage, Text } from 'react-konva';
-import { degreesToRadians, formatAngleDeg, formatLengthM } from '../../physics/pendulum';
+import {
+  degreesToRadians,
+  formatAngleDeg,
+  formatLengthM,
+  PENDULUM_BOUNDS,
+} from '../../physics/pendulum';
 import { computePendulumCanvasGeometry, type CanvasDimensions } from './pendulumCoordinates';
 
 export interface PendulumCanvasProps {
@@ -17,10 +22,25 @@ export function PendulumCanvas({
   initialAngleDeg,
   dimensions,
 }: PendulumCanvasProps) {
-  const geometry = computePendulumCanvasGeometry(lengthM, angleRad, initialAngleDeg, dimensions);
+  const safeLengthM = Math.min(
+    PENDULUM_BOUNDS.lengthMaxM,
+    Math.max(PENDULUM_BOUNDS.lengthMinM, Number.isFinite(lengthM) ? lengthM : 1.0)
+  );
+  const safeInitialDeg = Math.min(
+    PENDULUM_BOUNDS.angleMaxDeg,
+    Math.max(PENDULUM_BOUNDS.angleMinDeg, Number.isFinite(initialAngleDeg) ? initialAngleDeg : 15)
+  );
+  const safeAngleRad = Number.isFinite(angleRad) ? angleRad : 0;
+
+  const geometry = computePendulumCanvasGeometry(
+    safeLengthM,
+    safeAngleRad,
+    safeInitialDeg,
+    dimensions
+  );
   const { pivot, bob, equilibriumEnd, positiveLimit, negativeLimit } = geometry;
   const arcRadius = Math.min(72, geometry.visualLengthPx * 0.55);
-  const absInitDeg = Math.abs(initialAngleDeg);
+  const absInitDeg = Math.abs(safeInitialDeg);
 
   return (
     <div
