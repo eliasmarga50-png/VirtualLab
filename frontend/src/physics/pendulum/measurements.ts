@@ -12,3 +12,22 @@ export function countCompletedOscillations(elapsedTimeS: number, periodS: number
   const crossings = Math.floor((2 * elapsedTimeS) / periodS + 0.5);
   return Math.floor(crossings / 2);
 }
+
+/**
+ * Calculates experimental period T_exp = elapsedTimeS / completedOscillations.
+ * Returns null if no full oscillation has been completed yet.
+ */
+export function calculateExperimentalPeriod(
+  elapsedTimeS: number,
+  completedOscillations: number
+): number | null {
+  if (
+    !Number.isFinite(elapsedTimeS) ||
+    !Number.isFinite(completedOscillations) ||
+    elapsedTimeS <= 0 ||
+    completedOscillations < 1
+  ) {
+    return null;
+  }
+  return elapsedTimeS / completedOscillations;
+}
