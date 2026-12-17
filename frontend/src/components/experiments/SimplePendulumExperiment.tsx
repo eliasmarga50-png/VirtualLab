@@ -3,6 +3,8 @@ import { getExperimentMetadata } from '../../experiments/registry';
 import type { ExperimentEntryProps } from '../../experiments/types';
 import { usePendulumSimulation } from '../../hooks/usePendulumSimulation';
 import {
+  calculateExperimentalPeriod,
+  countCompletedOscillations,
   evaluatePendulumAtTime,
   formatAngleDeg,
   formatFrequencyHz,
@@ -14,6 +16,8 @@ import {
 import { PendulumCanvas } from '../pendulum/PendulumCanvas';
 import { PendulumControls } from '../pendulum/PendulumControls';
 import { getResponsivePendulumCanvasSize } from '../pendulum/pendulumCoordinates';
+import { PendulumEducationalNotes } from '../pendulum/PendulumEducationalNotes';
+import { PendulumMeasurementPanel } from '../pendulum/PendulumMeasurementPanel';
 import '../pendulum/PendulumSetup.css';
 import { PendulumSimulationControls } from '../pendulum/PendulumSimulationControls';
 
@@ -37,10 +41,7 @@ export function SimplePendulumExperiment({ reducedMotion }: ExperimentEntryProps
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const dimensions = useMemo(
-    () => getResponsivePendulumCanvasSize(viewportWidth),
-    [viewportWidth]
-  );
+  const dimensions = useMemo(() => getResponsivePendulumCanvasSize(viewportWidth), [viewportWidth]);
 
   const validation = useMemo(
     () =>
@@ -78,6 +79,16 @@ export function SimplePendulumExperiment({ reducedMotion }: ExperimentEntryProps
     setInitialAngleDeg(DEFAULT_ANGLE_DEG);
     setValidationError(null);
   }
+
+  const completedOscillations = countCompletedOscillations(
+    simulation.timeS,
+    simulationState.metrics.periodS
+  );
+  const completedCycleDurationS = completedOscillations * simulationState.metrics.periodS;
+  const experimentalPeriodS = calculateExperimentalPeriod(
+    completedCycleDurationS,
+    completedOscillations
+  );
 
   return (
     <section className="pendulum-workspace" aria-label="Simple Pendulum laboratory workspace">
@@ -160,6 +171,17 @@ export function SimplePendulumExperiment({ reducedMotion }: ExperimentEntryProps
           </ul>
         </aside>
       </div>
+
+      <PendulumMeasurementPanel
+        lengthM={lengthM}
+        initialAngleDeg={initialAngleDeg}
+        elapsedTimeS={simulation.timeS}
+        completedOscillations={completedOscillations}
+        metrics={simulationState.metrics}
+        experimentalPeriodS={experimentalPeriodS}
+      />
+
+      <PendulumEducationalNotes />
     </section>
   );
 }
