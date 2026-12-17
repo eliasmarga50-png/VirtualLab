@@ -1,15 +1,23 @@
 import {
+  formatAngleDeg,
   formatAngularFrequency,
   formatFrequencyHz,
+  formatLengthM,
   formatPeriodS,
   type PendulumMetrics,
 } from '../../physics/pendulum';
 
 export interface PendulumMeasurementPanelProps {
+  lengthM: number;
+  initialAngleDeg: number;
   metrics: PendulumMetrics;
 }
 
-export function PendulumMeasurementPanel({ metrics }: PendulumMeasurementPanelProps) {
+export function PendulumMeasurementPanel({
+  lengthM,
+  initialAngleDeg,
+  metrics,
+}: PendulumMeasurementPanelProps) {
   return (
     <section className="controls-panel" aria-label="Pendulum measurements and results">
       <h2>Pendulum Measurements</h2>
@@ -32,6 +40,14 @@ export function PendulumMeasurementPanel({ metrics }: PendulumMeasurementPanelPr
             {formatAngularFrequency(metrics.angularFrequencyRadS)}
           </strong>
           <span className="instrument-subvalue">ω = √(g / L)</span>
+        </div>
+
+        <div className="instrument-card">
+          <span className="instrument-label">Pendulum Configuration</span>
+          <strong className="instrument-value">{formatLengthM(lengthM)}</strong>
+          <span className="instrument-subvalue">
+            Initial angle θ₀ = {formatAngleDeg(initialAngleDeg)}
+          </span>
         </div>
       </div>
     </section>
