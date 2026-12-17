@@ -16,12 +16,19 @@ export function PendulumControls({
   lengthM,
   initialAngleDeg,
   disabled = false,
+  validationError = null,
+  validation,
   onChangeLength,
   onChangeAngle,
   onValidationError,
 }: PendulumControlsProps) {
+  const errorMessages = validationError
+    ? [validationError]
+    : (validation?.errors ?? []);
+
   return (
-    <div className="controls-grid">
+    <div className="pendulum-controls-wrapper">
+      <div className="controls-grid">
       <div className="control-group">
         <div className="control-header">
           <label htmlFor="pendulum-length-slider">Pendulum Length (m)</label>
@@ -91,6 +98,19 @@ export function PendulumControls({
           <span>{PENDULUM_BOUNDS.angleMaxDeg}°</span>
         </div>
       </div>
+    </div>
+
+      {errorMessages.map((err) => (
+        <div key={err} className="control-feedback control-feedback-error" role="alert">
+          {err}
+        </div>
+      ))}
+
+      {validation?.warnings.map((warning) => (
+        <div key={warning} className="control-feedback control-feedback-warning" role="alert">
+          {warning}
+        </div>
+      ))}
     </div>
   );
 }
