@@ -1,4 +1,9 @@
-import { formatFrequencyHz, formatPeriodS, type PendulumMetrics } from '../../physics/pendulum';
+import {
+  formatAngularFrequency,
+  formatFrequencyHz,
+  formatPeriodS,
+  type PendulumMetrics,
+} from '../../physics/pendulum';
 
 export interface PendulumMeasurementPanelProps {
   metrics: PendulumMetrics;
@@ -19,6 +24,14 @@ export function PendulumMeasurementPanel({ metrics }: PendulumMeasurementPanelPr
           <span className="instrument-label">Oscillation Frequency (f)</span>
           <strong className="instrument-value">{formatFrequencyHz(metrics.frequencyHz)}</strong>
           <span className="instrument-subvalue">f = 1 / T</span>
+        </div>
+
+        <div className="instrument-card">
+          <span className="instrument-label">Angular Frequency (ω)</span>
+          <strong className="instrument-value">
+            {formatAngularFrequency(metrics.angularFrequencyRadS)}
+          </strong>
+          <span className="instrument-subvalue">ω = √(g / L)</span>
         </div>
       </div>
     </section>
