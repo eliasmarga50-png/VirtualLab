@@ -46,9 +46,7 @@ export function validateInitialAngle(initialAngleDeg: number): {
   return { error: null, warning: null };
 }
 
-export function validatePendulumParameters(
-  params: PendulumParameters
-): PendulumValidationResult {
+export function validatePendulumParameters(params: PendulumParameters): PendulumValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
