@@ -11,6 +11,15 @@ export function PendulumEducationalNotes() {
             the ideal period.
           </p>
         </article>
+
+        <article className="equipment-card">
+          <strong>Effect of Gravitational Acceleration (g)</strong>
+          <p>
+            The period is inversely proportional to the square root of gravity (T ∝ 1/√g). Stronger
+            gravity pulls the bob back faster, shortening the period; weaker gravity (such as on the
+            Moon) makes the pendulum swing more slowly.
+          </p>
+        </article>
       </div>
     </section>
   );
