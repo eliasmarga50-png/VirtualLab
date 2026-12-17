@@ -1,4 +1,5 @@
 import {
+  calculatePeriodPercentageDifference,
   formatAngleDeg,
   formatAngularFrequency,
   formatFrequencyHz,
@@ -24,6 +25,8 @@ export function PendulumMeasurementPanel({
   metrics,
   experimentalPeriodS = null,
 }: PendulumMeasurementPanelProps) {
+  const percentDiff = calculatePeriodPercentageDifference(experimentalPeriodS, metrics.periodS);
+
   return (
     <section className="controls-panel" aria-label="Pendulum measurements and results">
       <h2>Pendulum Measurements &amp; Results</h2>
@@ -84,11 +87,13 @@ export function PendulumMeasurementPanel({
         <div className="instrument-card">
           <span className="instrument-label">Period Comparison</span>
           <strong className="instrument-value">
+            {percentDiff !== null ? `${percentDiff.toFixed(2)}% diff` : 'Awaiting cycle'}
+          </strong>
+          <span className="instrument-subvalue">
             {experimentalPeriodS !== null
               ? `${formatPeriodS(experimentalPeriodS)} vs ${formatPeriodS(metrics.periodS)}`
-              : 'Awaiting cycle'}
-          </strong>
-          <span className="instrument-subvalue">Experimental vs Theoretical</span>
+              : 'Experimental vs Theoretical'}
+          </span>
         </div>
       </div>
     </section>
