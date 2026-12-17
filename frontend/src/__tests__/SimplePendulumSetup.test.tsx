@@ -4,8 +4,12 @@ import type { ReactNode } from 'react';
 import { SimplePendulumExperiment } from '../components/experiments/SimplePendulumExperiment';
 
 vi.mock('react-konva', () => ({
-  Stage: ({ children }: { children?: ReactNode }) => <div data-testid="konva-stage">{children}</div>,
-  Layer: ({ children }: { children?: ReactNode }) => <div data-testid="konva-layer">{children}</div>,
+  Stage: ({ children }: { children?: ReactNode }) => (
+    <div data-testid="konva-stage">{children}</div>
+  ),
+  Layer: ({ children }: { children?: ReactNode }) => (
+    <div data-testid="konva-layer">{children}</div>
+  ),
   Group: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   Rect: () => <div />,
   Line: () => <div />,
@@ -26,6 +30,8 @@ describe('SimplePendulumExperiment setup and visualization', () => {
 
     fireEvent.change(screen.getByLabelText(/Pendulum Length \(m\)/i), { target: { value: '4' } });
     expect(screen.getByText('String L = 4.00 m')).toBeInTheDocument();
-    expect(screen.getByText('4.012 s')).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', { name: /Pendulum measurements and results/i })
+    ).toHaveTextContent('4.012 s');
   });
 });
