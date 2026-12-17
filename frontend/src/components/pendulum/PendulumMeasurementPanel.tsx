@@ -80,6 +80,16 @@ export function PendulumMeasurementPanel({
           </strong>
           <span className="instrument-subvalue">Complete ≥ 1 full cycle</span>
         </div>
+
+        <div className="instrument-card">
+          <span className="instrument-label">Period Comparison</span>
+          <strong className="instrument-value">
+            {experimentalPeriodS !== null
+              ? `${formatPeriodS(experimentalPeriodS)} vs ${formatPeriodS(metrics.periodS)}`
+              : 'Awaiting cycle'}
+          </strong>
+          <span className="instrument-subvalue">Experimental vs Theoretical</span>
+        </div>
       </div>
     </section>
   );
