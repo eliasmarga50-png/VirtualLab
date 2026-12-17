@@ -5,6 +5,7 @@ export interface PendulumSimulationControlsProps {
   canStart?: boolean;
   onStart: () => void;
   onPause: () => void;
+  onResume: () => void;
 }
 
 export function PendulumSimulationControls({
@@ -12,6 +13,7 @@ export function PendulumSimulationControls({
   canStart = true,
   onStart,
   onPause,
+  onResume,
 }: PendulumSimulationControlsProps) {
   return (
     <div className="controls-actions">
@@ -28,6 +30,16 @@ export function PendulumSimulationControls({
       {status === 'running' && (
         <button type="button" className="control-btn control-btn-warning" onClick={onPause}>
           Pause
+        </button>
+      )}
+      {status === 'paused' && (
+        <button
+          type="button"
+          className="control-btn control-btn-success"
+          disabled={!canStart}
+          onClick={onResume}
+        >
+          Resume
         </button>
       )}
     </div>
