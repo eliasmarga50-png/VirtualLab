@@ -4,15 +4,19 @@ import { NumericParameterInput } from '../controls/NumericParameterInput';
 export interface PendulumControlsProps {
   lengthM: number;
   initialAngleDeg: number;
+  disabled?: boolean;
   onChangeLength: (lengthM: number) => void;
   onChangeAngle: (angleDeg: number) => void;
+  onValidationError?: (message: string | null) => void;
 }
 
 export function PendulumControls({
   lengthM,
   initialAngleDeg,
+  disabled = false,
   onChangeLength,
   onChangeAngle,
+  onValidationError,
 }: PendulumControlsProps) {
   return (
     <div className="controls-grid">
@@ -27,7 +31,9 @@ export function PendulumControls({
             min={PENDULUM_BOUNDS.lengthMinM}
             max={PENDULUM_BOUNDS.lengthMaxM}
             step={0.1}
+            disabled={disabled}
             onChange={onChangeLength}
+            onValidationError={onValidationError}
           />
         </div>
         <input
@@ -37,7 +43,11 @@ export function PendulumControls({
           max={PENDULUM_BOUNDS.lengthMaxM}
           step={0.1}
           value={lengthM}
-          onChange={(e) => onChangeLength(Number(e.target.value))}
+          disabled={disabled}
+          onChange={(e) => {
+            onValidationError?.(null);
+            onChangeLength(Number(e.target.value));
+          }}
         />
         <div className="control-bounds">
           <span>{PENDULUM_BOUNDS.lengthMinM} m</span>
@@ -56,7 +66,9 @@ export function PendulumControls({
             min={PENDULUM_BOUNDS.angleMinDeg}
             max={PENDULUM_BOUNDS.angleMaxDeg}
             step={1}
+            disabled={disabled}
             onChange={onChangeAngle}
+            onValidationError={onValidationError}
           />
         </div>
         <input
@@ -66,7 +78,11 @@ export function PendulumControls({
           max={PENDULUM_BOUNDS.angleMaxDeg}
           step={1}
           value={initialAngleDeg}
-          onChange={(e) => onChangeAngle(Number(e.target.value))}
+          disabled={disabled}
+          onChange={(e) => {
+            onValidationError?.(null);
+            onChangeAngle(Number(e.target.value));
+          }}
         />
         <div className="control-bounds">
           <span>{PENDULUM_BOUNDS.angleMinDeg}°</span>
