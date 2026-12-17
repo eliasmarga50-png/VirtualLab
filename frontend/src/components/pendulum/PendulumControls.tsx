@@ -3,24 +3,49 @@ import { NumericParameterInput } from '../controls/NumericParameterInput';
 
 export interface PendulumControlsProps {
   lengthM: number;
+  initialAngleDeg: number;
   onChangeLength: (lengthM: number) => void;
+  onChangeAngle: (angleDeg: number) => void;
 }
 
-export function PendulumControls({ lengthM, onChangeLength }: PendulumControlsProps) {
+export function PendulumControls({
+  lengthM,
+  initialAngleDeg,
+  onChangeLength,
+  onChangeAngle,
+}: PendulumControlsProps) {
   return (
-    <div className="control-group">
-      <div className="control-header">
-        <label htmlFor="pendulum-length-number">Pendulum Length (m)</label>
-        <NumericParameterInput
-          id="pendulum-length-number"
-          label="Pendulum Length"
-          unit="m"
-          value={lengthM}
-          min={PENDULUM_BOUNDS.lengthMinM}
-          max={PENDULUM_BOUNDS.lengthMaxM}
-          step={0.1}
-          onChange={onChangeLength}
-        />
+    <div className="controls-grid">
+      <div className="control-group">
+        <div className="control-header">
+          <label htmlFor="pendulum-length-number">Pendulum Length (m)</label>
+          <NumericParameterInput
+            id="pendulum-length-number"
+            label="Pendulum Length"
+            unit="m"
+            value={lengthM}
+            min={PENDULUM_BOUNDS.lengthMinM}
+            max={PENDULUM_BOUNDS.lengthMaxM}
+            step={0.1}
+            onChange={onChangeLength}
+          />
+        </div>
+      </div>
+
+      <div className="control-group">
+        <div className="control-header">
+          <label htmlFor="pendulum-angle-number">Initial Angle (°)</label>
+          <NumericParameterInput
+            id="pendulum-angle-number"
+            label="Initial Angle"
+            unit="°"
+            value={initialAngleDeg}
+            min={PENDULUM_BOUNDS.angleMinDeg}
+            max={PENDULUM_BOUNDS.angleMaxDeg}
+            step={1}
+            onChange={onChangeAngle}
+          />
+        </div>
       </div>
     </div>
   );
