@@ -23,3 +23,20 @@ export function calculateSpringExtension(appliedForceN: number, stiffnessNm: num
   }
   return appliedForceN / stiffnessNm;
 }
+
+/**
+ * Calculates spring stiffness k = F / x in N/m.
+ * Returns null safely when extension is 0 m to avoid division by zero.
+ */
+export function calculateSpringStiffness(appliedForceN: number, extensionM: number): number | null {
+  if (!Number.isFinite(appliedForceN) || !Number.isFinite(extensionM)) {
+    throw new RangeError('Applied force and extension must be finite numbers.');
+  }
+  if (appliedForceN < 0 || extensionM < 0) {
+    throw new RangeError('Applied force and extension must be non-negative.');
+  }
+  if (extensionM === 0) {
+    return null;
+  }
+  return appliedForceN / extensionM;
+}
