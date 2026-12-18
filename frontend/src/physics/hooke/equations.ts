@@ -10,3 +10,16 @@ export function calculateAppliedForce(stiffnessNm: number, extensionM: number): 
   }
   return stiffnessNm * extensionM;
 }
+
+/**
+ * Calculates spring extension x = F / k in metres (m).
+ */
+export function calculateSpringExtension(appliedForceN: number, stiffnessNm: number): number {
+  if (!Number.isFinite(appliedForceN) || !Number.isFinite(stiffnessNm)) {
+    throw new RangeError('Applied force and spring stiffness must be finite numbers.');
+  }
+  if (appliedForceN < 0 || stiffnessNm <= 0) {
+    throw new RangeError('Applied force must be non-negative and stiffness strictly positive.');
+  }
+  return appliedForceN / stiffnessNm;
+}
