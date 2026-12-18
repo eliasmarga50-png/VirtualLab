@@ -53,3 +53,16 @@ export function calculateGravitationalForce(massKg: number, gravityMs2: number):
   }
   return massKg * gravityMs2;
 }
+
+/**
+ * Calculates mass m = F_g / g in kilograms (kg).
+ */
+export function calculateMassFromForce(forceN: number, gravityMs2: number): number {
+  if (!Number.isFinite(forceN) || !Number.isFinite(gravityMs2)) {
+    throw new RangeError('Force and gravity must be finite numbers.');
+  }
+  if (forceN < 0 || gravityMs2 <= 0) {
+    throw new RangeError('Force must be non-negative and gravity strictly positive.');
+  }
+  return forceN / gravityMs2;
+}
