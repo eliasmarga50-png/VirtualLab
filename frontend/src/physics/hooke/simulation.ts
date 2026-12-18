@@ -18,6 +18,16 @@ export function resolveAppliedForceN(params: HookesLawParameters): number {
     : params.appliedForceN;
 }
 
+export function calculateVerticalEquilibriumPosition(
+  naturalLengthM: number,
+  extensionM: number
+): number {
+  if (!Number.isFinite(naturalLengthM) || !Number.isFinite(extensionM) || naturalLengthM <= 0 || extensionM < 0) {
+    throw new RangeError('Natural length must be positive and extension non-negative.');
+  }
+  return naturalLengthM + extensionM;
+}
+
 export function evaluateSpringEquilibrium(params: HookesLawParameters): HookesLawResult {
   const appliedForceN = resolveAppliedForceN(params);
   const extensionM = calculateSpringExtension(appliedForceN, params.stiffnessNm);
@@ -30,7 +40,7 @@ export function evaluateSpringEquilibrium(params: HookesLawParameters): HookesLa
     restoringForceN,
     extensionM,
     naturalLengthM,
-    equilibriumPositionM: naturalLengthM + extensionM,
+    equilibriumPositionM: calculateVerticalEquilibriumPosition(naturalLengthM, extensionM),
     withinElasticLimit: extensionM <= SPRING_BOUNDS.elasticLimitExtensionM,
   };
 }
