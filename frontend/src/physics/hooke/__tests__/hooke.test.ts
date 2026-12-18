@@ -7,7 +7,16 @@ import {
   calculateSpringExtension,
   calculateSpringStiffness,
   evaluateSpringEquilibrium,
+  formatExtensionCm,
+  formatExtensionM,
+  formatForceN,
+  formatMassKg,
+  formatStiffnessNm,
+  IDEAL_SPRING_ASSUMPTIONS,
+  LINEAR_ELASTIC_LIMIT_NOTE,
+  SPRING_BOUNDS,
   SPRING_STANDARD_GRAVITY_MS2,
+  validateHookesLawParameters,
 } from '../index';
 
 describe('Hooke’s Law mathematical calculations', () => {
@@ -57,5 +66,47 @@ describe('Hooke’s Law mathematical calculations', () => {
     expect(() => calculateSpringExtension(-5, 50)).toThrow(RangeError);
     expect(() => calculateSpringStiffness(10, -0.1)).toThrow(RangeError);
     expect(() => calculateGravitationalForce(1, Number.NaN)).toThrow(RangeError);
+  });
+
+  it('validates bounds, flags elastic limit warnings, and warns on zero load', () => {
+    const zeroLoad = validateHookesLawParameters({
+      stiffnessNm: 50,
+      appliedForceN: 0,
+      massKg: 0,
+      gravityMs2: SPRING_STANDARD_GRAVITY_MS2,
+      loadingMode: 'force',
+    });
+    expect(zeroLoad.valid).toBe(true);
+    expect(zeroLoad.warnings).toHaveLength(1);
+
+    const overElastic = validateHookesLawParameters({
+      stiffnessNm: 10,
+      appliedForceN: 10,
+      massKg: 0,
+      gravityMs2: SPRING_STANDARD_GRAVITY_MS2,
+      loadingMode: 'force',
+    });
+    expect(overElastic.valid).toBe(true);
+    expect(overElastic.warnings[0]).toContain('elastic limit');
+
+    const invalid = validateHookesLawParameters({
+      stiffnessNm: 0,
+      appliedForceN: SPRING_BOUNDS.appliedForceMaxN + 10,
+      massKg: -1,
+      gravityMs2: SPRING_STANDARD_GRAVITY_MS2,
+      loadingMode: 'force',
+    });
+    expect(invalid.valid).toBe(false);
+    expect(invalid.errors.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('formats Hooke’s Law quantities with SI units and exposes ideal spring assumptions', () => {
+    expect(formatForceN(12.5)).toBe('12.50 N');
+    expect(formatStiffnessNm(50)).toBe('50.0 N/m');
+    expect(formatExtensionM(0.2)).toBe('0.200 m');
+    expect(formatExtensionCm(0.2)).toBe('20.0 cm');
+    expect(formatMassKg(1.5)).toBe('1.50 kg');
+    expect(LINEAR_ELASTIC_LIMIT_NOTE).toContain('0.400 m');
+    expect(IDEAL_SPRING_ASSUMPTIONS.length).toBeGreaterThanOrEqual(4);
   });
 });
