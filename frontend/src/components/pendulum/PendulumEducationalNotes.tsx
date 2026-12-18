@@ -1,7 +1,4 @@
-import {
-  IDEAL_PENDULUM_ASSUMPTIONS,
-  SMALL_ANGLE_APPROXIMATION_NOTE,
-} from '../../physics/pendulum';
+import { IDEAL_PENDULUM_ASSUMPTIONS, SMALL_ANGLE_APPROXIMATION_NOTE } from '../../physics/pendulum';
 
 export function PendulumEducationalNotes() {
   return (
@@ -11,9 +8,9 @@ export function PendulumEducationalNotes() {
         <article className="equipment-card">
           <strong>Effect of Pendulum Length (L)</strong>
           <p>
-            The period is proportional to the square root of the string length (T ∝ √L). Making
-            the string 4 times longer doubles the oscillation period, while bob mass does not change
-            the ideal period.
+            The period is proportional to the square root of the string length (T ∝ √L). Making the
+            string 4 times longer doubles the oscillation period, while bob mass does not change the
+            ideal period.
           </p>
         </article>
 
