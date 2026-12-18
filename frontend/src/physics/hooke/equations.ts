@@ -66,3 +66,12 @@ export function calculateMassFromForce(forceN: number, gravityMs2: number): numb
   }
   return forceN / gravityMs2;
 }
+
+/**
+ * Calculates the spring's restoring force F_restoring = -k * x in newtons (N).
+ * Negative sign indicates direction opposite to downward extension (+x).
+ */
+export function calculateRestoringForce(stiffnessNm: number, extensionM: number): number {
+  const magnitude = calculateAppliedForce(stiffnessNm, extensionM);
+  return magnitude === 0 ? 0 : -magnitude;
+}
