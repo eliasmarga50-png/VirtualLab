@@ -46,12 +46,7 @@ export function PendulumSimulationControls({
           Resume
         </button>
       )}
-      <button
-        type="button"
-        className="control-btn"
-        disabled={!canStart}
-        onClick={onRepeat}
-      >
+      <button type="button" className="control-btn" disabled={!canStart} onClick={onRepeat}>
         Repeat
       </button>
       <button type="button" className="control-btn control-btn-secondary" onClick={onReset}>
