@@ -1,5 +1,6 @@
+import { calculateGravitationalForce, calculateSpringExtension } from './equations';
 import { SPRING_BOUNDS } from './index';
-import type { HookesLawParameters } from './types';
+import type { HookesLawParameters, HookesLawValidationResult } from './types';
 
 export function validateSpringStiffness(stiffnessNm: number): string | null {
   if (!Number.isFinite(stiffnessNm) || stiffnessNm <= 0) {
@@ -42,4 +43,39 @@ export function validateSpringLoad(params: HookesLawParameters): string | null {
     return `Applied force must be between ${SPRING_BOUNDS.appliedForceMinN} N and ${SPRING_BOUNDS.appliedForceMaxN} N.`;
   }
   return null;
+}
+
+export function validateHookesLawParameters(
+  params: HookesLawParameters
+): HookesLawValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  const stiffnessErr = validateSpringStiffness(params.stiffnessNm);
+  if (stiffnessErr) errors.push(stiffnessErr);
+
+  const loadErr = validateSpringLoad(params);
+  if (loadErr) errors.push(loadErr);
+
+  if (errors.length === 0) {
+    const forceN =
+      params.loadingMode === 'mass'
+        ? calculateGravitationalForce(params.massKg, params.gravityMs2)
+        : params.appliedForceN;
+    const extensionM = calculateSpringExtension(forceN, params.stiffnessNm);
+
+    if (extensionM === 0) {
+      warnings.push('Zero applied load produces 0.000 m extension (unloaded natural length).');
+    } else if (extensionM > SPRING_BOUNDS.elasticLimitExtensionM) {
+      warnings.push(
+        `Extension (${extensionM.toFixed(3)} m) exceeds the simulated linear elastic limit (${SPRING_BOUNDS.elasticLimitExtensionM} m); real springs may deform permanently.`
+      );
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  };
 }
