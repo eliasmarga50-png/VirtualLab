@@ -34,6 +34,10 @@ export function evaluateSpringEquilibrium(params: HookesLawParameters): HookesLa
   const restoringForceN = calculateRestoringForce(params.stiffnessNm, extensionM);
   const naturalLengthM = SPRING_BOUNDS.naturalLengthM;
 
+  if (!Number.isFinite(extensionM) || !Number.isFinite(restoringForceN)) {
+    throw new RangeError('Spring equilibrium calculation produced a non-finite result.');
+  }
+
   return {
     stiffnessNm: params.stiffnessNm,
     appliedForceN,
