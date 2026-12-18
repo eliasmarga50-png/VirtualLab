@@ -40,3 +40,16 @@ export function calculateSpringStiffness(appliedForceN: number, extensionM: numb
   }
   return appliedForceN / extensionM;
 }
+
+/**
+ * Calculates downward gravitational force F_g = m * g in newtons (N).
+ */
+export function calculateGravitationalForce(massKg: number, gravityMs2: number): number {
+  if (!Number.isFinite(massKg) || !Number.isFinite(gravityMs2)) {
+    throw new RangeError('Mass and gravity must be finite numbers.');
+  }
+  if (massKg < 0 || gravityMs2 <= 0) {
+    throw new RangeError('Mass must be non-negative and gravity strictly positive.');
+  }
+  return massKg * gravityMs2;
+}
