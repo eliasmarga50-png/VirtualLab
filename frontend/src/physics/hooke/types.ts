@@ -12,3 +12,27 @@ export interface HookesLawParameters {
   /** Loading mode: direct force or gravitational mass. */
   loadingMode: SpringLoadingMode;
 }
+
+export interface HookesLawResult {
+  stiffnessNm: number;
+  appliedForceN: number;
+  /** Upward spring restoring force F_restoring = -k * x (negative = upward). */
+  restoringForceN: number;
+  /** Downward extension x = F / k in metres (positive = downward). */
+  extensionM: number;
+  naturalLengthM: number;
+  equilibriumPositionM: number;
+  withinElasticLimit: boolean;
+}
+
+export interface HookesLawValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface IdealSpringAssumption {
+  id: string;
+  title: string;
+  description: string;
+}
