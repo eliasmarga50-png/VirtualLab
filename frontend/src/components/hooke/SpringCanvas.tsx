@@ -1,6 +1,6 @@
 import { Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
 import { formatExtensionM, type HookesLawResult } from '../../physics/hooke';
-import type { SpringCanvasDimensions } from './springCoordinates';
+import { buildSpringCoilPoints, type SpringCanvasDimensions } from './springCoordinates';
 
 export interface SpringCanvasProps {
   result: HookesLawResult;
@@ -81,12 +81,13 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
             fill="#0f172a"
           />
 
-          {/* Vertical spring body */}
+          {/* Vertical spring coil */}
           <Line
-            points={[anchorX, anchorY, anchorX, anchorY + 140]}
+            points={buildSpringCoilPoints(anchorX, anchorY, loadedBottomY)}
             stroke="#0f766e"
-            strokeWidth={3}
+            strokeWidth={2.5}
             lineCap="round"
+            lineJoin="round"
           />
 
           {/* Hook connecting spring end to attached mass */}
