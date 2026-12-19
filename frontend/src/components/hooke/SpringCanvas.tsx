@@ -8,6 +8,7 @@ export interface SpringCanvasProps {
 export function SpringCanvas({ dimensions }: SpringCanvasProps) {
   const anchorX = dimensions.width / 2;
   const anchorY = 48;
+  const naturalBottomY = anchorY + 90;
 
   return (
     <div className="hooke-canvas-stage" role="img" aria-label="Hooke's Law vertical spring setup">
@@ -32,6 +33,23 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
             align="center"
             text="Fixed Spring Support"
             fontSize={12}
+            fill="#475569"
+          />
+
+          {/* Unloaded natural spring position marker */}
+          <Line
+            points={[anchorX - 110, naturalBottomY, anchorX + 110, naturalBottomY]}
+            stroke="#64748b"
+            strokeWidth={1.5}
+            dash={[5, 5]}
+          />
+          <Text
+            x={anchorX - 150}
+            y={naturalBottomY - 16}
+            width={110}
+            align="left"
+            text="Natural L₀"
+            fontSize={11}
             fill="#475569"
           />
 
