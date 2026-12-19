@@ -16,6 +16,7 @@ vi.mock('react-konva', () => ({
   Line: () => <div />,
   Circle: () => <div />,
   Arc: () => <div />,
+  Arrow: () => <div />,
   Text: ({ text }: { text?: string }) => <span>{text}</span>,
 }));
 
