@@ -49,6 +49,7 @@ const ANCHOR_TOP_PX = 48;
 const MASS_WIDTH_PX = 56;
 const MASS_HEIGHT_PX = 42;
 const HOOK_GAP_PX = 12;
+const BOTTOM_PADDING_PX = 24;
 
 export function computeSpringCanvasGeometry(
   result: HookesLawResult,
@@ -56,9 +57,21 @@ export function computeSpringCanvasGeometry(
 ): SpringCanvasGeometry {
   const anchorX = dimensions.width / 2;
   const anchorY = ANCHOR_TOP_PX;
-  const pixelsPerMeter = 220;
-  const naturalBottomY = anchorY + result.naturalLengthM * pixelsPerMeter;
-  const loadedBottomY = naturalBottomY + result.extensionM * pixelsPerMeter;
+
+  const maxLoadedBottomY = Math.max(
+    anchorY + 60,
+    dimensions.height - BOTTOM_PADDING_PX - MASS_HEIGHT_PX - HOOK_GAP_PX
+  );
+  const availableSpanPx = maxLoadedBottomY - anchorY;
+
+  // Scale natural length + extension smoothly while clamping inside canvas boundaries
+  const naturalHeightPx = Math.min(96, availableSpanPx * 0.35);
+  const naturalBottomY = anchorY + naturalHeightPx;
+  const maxExtensionPx = Math.max(0, maxLoadedBottomY - naturalBottomY);
+  const rawExtensionPx = result.extensionM * 260;
+  const clampedExtensionPx = Math.min(maxExtensionPx, Math.max(0, rawExtensionPx));
+
+  const loadedBottomY = naturalBottomY + clampedExtensionPx;
   const massTopY = loadedBottomY + HOOK_GAP_PX;
 
   return {
