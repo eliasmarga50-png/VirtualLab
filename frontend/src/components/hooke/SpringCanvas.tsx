@@ -1,11 +1,13 @@
 import { Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
+import { formatExtensionM, type HookesLawResult } from '../../physics/hooke';
 import type { SpringCanvasDimensions } from './springCoordinates';
 
 export interface SpringCanvasProps {
+  result: HookesLawResult;
   dimensions: SpringCanvasDimensions;
 }
 
-export function SpringCanvas({ dimensions }: SpringCanvasProps) {
+export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
   const anchorX = dimensions.width / 2;
   const anchorY = 48;
   const naturalBottomY = anchorY + 90;
@@ -49,7 +51,7 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
             y={naturalBottomY - 16}
             width={110}
             align="left"
-            text="Natural L₀"
+            text={`Natural L₀ = ${formatExtensionM(result.naturalLengthM)}`}
             fontSize={11}
             fill="#475569"
           />
@@ -64,11 +66,19 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
           <Text
             x={anchorX - 150}
             y={loadedBottomY + 4}
-            width={110}
+            width={120}
             align="left"
-            text="Equilibrium L"
+            text={`Loaded L = ${formatExtensionM(result.equilibriumPositionM)}`}
             fontSize={11}
             fill="#0f766e"
+          />
+          <Text
+            x={anchorX + 52}
+            y={(naturalBottomY + loadedBottomY) / 2 - 7}
+            text={`x = ${formatExtensionM(result.extensionM)}`}
+            fontSize={11}
+            fontStyle="bold"
+            fill="#0f172a"
           />
 
           {/* Vertical spring body */}
