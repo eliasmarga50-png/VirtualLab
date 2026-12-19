@@ -6,10 +6,12 @@ export interface HookesLawControlsProps {
   appliedForceN: number;
   massKg: number;
   loadingMode: SpringLoadingMode;
+  disabled?: boolean;
   onChangeStiffness: (stiffnessNm: number) => void;
   onChangeAppliedForce: (forceN: number) => void;
   onChangeMass: (massKg: number) => void;
   onChangeLoadingMode: (mode: SpringLoadingMode) => void;
+  onValidationError?: (message: string | null) => void;
 }
 
 export function HookesLawControls({
@@ -17,10 +19,12 @@ export function HookesLawControls({
   appliedForceN,
   massKg,
   loadingMode,
+  disabled = false,
   onChangeStiffness,
   onChangeAppliedForce,
   onChangeMass,
   onChangeLoadingMode,
+  onValidationError,
 }: HookesLawControlsProps) {
   return (
     <div className="controls-grid">
@@ -35,7 +39,9 @@ export function HookesLawControls({
             min={SPRING_BOUNDS.stiffnessMinNm}
             max={SPRING_BOUNDS.stiffnessMaxNm}
             step={5}
+            disabled={disabled}
             onChange={onChangeStiffness}
+            onValidationError={onValidationError}
           />
         </div>
         <input
@@ -45,7 +51,11 @@ export function HookesLawControls({
           max={SPRING_BOUNDS.stiffnessMaxNm}
           step={5}
           value={stiffnessNm}
-          onChange={(e) => onChangeStiffness(Number(e.target.value))}
+          disabled={disabled}
+          onChange={(e) => {
+            onValidationError?.(null);
+            onChangeStiffness(Number(e.target.value));
+          }}
         />
         <div className="control-bounds">
           <span>{SPRING_BOUNDS.stiffnessMinNm} N/m</span>
@@ -59,7 +69,11 @@ export function HookesLawControls({
           id="spring-loading-mode"
           className="preset-select"
           value={loadingMode}
-          onChange={(e) => onChangeLoadingMode(e.target.value as SpringLoadingMode)}
+          disabled={disabled}
+          onChange={(e) => {
+            onValidationError?.(null);
+            onChangeLoadingMode(e.target.value as SpringLoadingMode);
+          }}
         >
           <option value="force">Direct Applied Force (N)</option>
           <option value="mass">Attached Mass (kg)</option>
@@ -78,7 +92,9 @@ export function HookesLawControls({
               min={SPRING_BOUNDS.appliedForceMinN}
               max={SPRING_BOUNDS.appliedForceMaxN}
               step={1}
+              disabled={disabled}
               onChange={onChangeAppliedForce}
+              onValidationError={onValidationError}
             />
           </div>
           <input
@@ -88,7 +104,11 @@ export function HookesLawControls({
             max={SPRING_BOUNDS.appliedForceMaxN}
             step={1}
             value={appliedForceN}
-            onChange={(e) => onChangeAppliedForce(Number(e.target.value))}
+            disabled={disabled}
+            onChange={(e) => {
+              onValidationError?.(null);
+              onChangeAppliedForce(Number(e.target.value));
+            }}
           />
           <div className="control-bounds">
             <span>{SPRING_BOUNDS.appliedForceMinN} N</span>
@@ -107,7 +127,9 @@ export function HookesLawControls({
               min={SPRING_BOUNDS.massMinKg}
               max={SPRING_BOUNDS.massMaxKg}
               step={0.1}
+              disabled={disabled}
               onChange={onChangeMass}
+              onValidationError={onValidationError}
             />
           </div>
           <input
@@ -117,7 +139,11 @@ export function HookesLawControls({
             max={SPRING_BOUNDS.massMaxKg}
             step={0.1}
             value={massKg}
-            onChange={(e) => onChangeMass(Number(e.target.value))}
+            disabled={disabled}
+            onChange={(e) => {
+              onValidationError?.(null);
+              onChangeMass(Number(e.target.value));
+            }}
           />
           <div className="control-bounds">
             <span>{SPRING_BOUNDS.massMinKg} kg</span>
