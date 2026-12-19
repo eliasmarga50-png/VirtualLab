@@ -16,8 +16,8 @@ export function SpringMeasurementTable({ records, onDelete }: SpringMeasurementT
   if (records.length === 0) {
     return (
       <p className="data-empty">
-        No spring measurements recorded yet. Apply a load and click &ldquo;Record
-        Measurement&rdquo; to collect force–extension pairs.
+        No spring measurements recorded yet. Apply a load and click &ldquo;Record Measurement&rdquo;
+        to collect force–extension pairs.
       </p>
     );
   }
