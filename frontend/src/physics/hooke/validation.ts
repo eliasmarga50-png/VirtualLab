@@ -6,10 +6,7 @@ export function validateSpringStiffness(stiffnessNm: number): string | null {
   if (!Number.isFinite(stiffnessNm) || stiffnessNm <= 0) {
     return 'Spring stiffness k must be a finite, strictly positive number.';
   }
-  if (
-    stiffnessNm < SPRING_BOUNDS.stiffnessMinNm ||
-    stiffnessNm > SPRING_BOUNDS.stiffnessMaxNm
-  ) {
+  if (stiffnessNm < SPRING_BOUNDS.stiffnessMinNm || stiffnessNm > SPRING_BOUNDS.stiffnessMaxNm) {
     return `Spring stiffness must be between ${SPRING_BOUNDS.stiffnessMinNm} N/m and ${SPRING_BOUNDS.stiffnessMaxNm} N/m.`;
   }
   return null;
@@ -36,7 +33,10 @@ export function validateSpringLoad(params: HookesLawParameters): string | null {
     return null;
   }
 
-  if (!Number.isFinite(params.appliedForceN) || params.appliedForceN < SPRING_BOUNDS.appliedForceMinN) {
+  if (
+    !Number.isFinite(params.appliedForceN) ||
+    params.appliedForceN < SPRING_BOUNDS.appliedForceMinN
+  ) {
     return `Applied force must be at least ${SPRING_BOUNDS.appliedForceMinN} N.`;
   }
   if (params.appliedForceN > SPRING_BOUNDS.appliedForceMaxN) {
