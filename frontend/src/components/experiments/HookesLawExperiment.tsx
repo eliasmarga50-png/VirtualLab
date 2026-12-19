@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getExperimentMetadata } from '../../experiments/registry';
 import type { ExperimentEntryProps } from '../../experiments/types';
 import {
@@ -20,6 +20,20 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
   const meta = getExperimentMetadata('hookes-law');
   const [stiffnessNm, setStiffnessNm] = useState<number>(50);
   const [appliedForceN, setAppliedForceN] = useState<number>(10);
+  const [viewportWidth, setViewportWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1024
+  );
+
+  useEffect(() => {
+    const onResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const dimensions = useMemo(
+    () => getResponsiveSpringCanvasSize(viewportWidth),
+    [viewportWidth]
+  );
 
   const result = useMemo(
     () =>
@@ -45,7 +59,7 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
             </span>
           </div>
 
-          <SpringCanvas result={result} dimensions={getResponsiveSpringCanvasSize(1024)} />
+          <SpringCanvas result={result} dimensions={dimensions} />
         </div>
 
         <aside className="hooke-info-card" aria-label="Spring setup parameters">

@@ -82,3 +82,9 @@
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
 }
+
+@media (max-width: 900px) {
+  .hooke-setup-grid {
+    grid-template-columns: 1fr;
+  }
+}
