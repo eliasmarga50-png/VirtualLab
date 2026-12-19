@@ -22,6 +22,7 @@ import { HookesLawMeasurementCards } from '../hooke/HookesLawMeasurementCards';
 import '../hooke/HookesLawSetup.css';
 import { SpringCanvas } from '../hooke/SpringCanvas';
 import { getResponsiveSpringCanvasSize } from '../hooke/springCoordinates';
+import { SpringMeasurementTable } from '../hooke/SpringMeasurementTable';
 import { SpringSimulationControls } from '../hooke/SpringSimulationControls';
 
 const DEFAULT_STIFFNESS_NM = 50;
@@ -212,6 +213,8 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
             {recordError}
           </div>
         )}
+
+        <SpringMeasurementTable records={measurements} />
       </section>
     </section>
   );
