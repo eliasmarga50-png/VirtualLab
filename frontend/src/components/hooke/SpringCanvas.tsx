@@ -145,6 +145,31 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
                 fontStyle="bold"
                 fill="#dc2626"
               />
+
+              {/* Upward spring restoring force vector */}
+              <Arrow
+                points={[
+                  anchorX - massWidth / 2 - 18,
+                  massTopY + 40,
+                  anchorX - massWidth / 2 - 18,
+                  massTopY,
+                ]}
+                stroke="#15803d"
+                fill="#15803d"
+                strokeWidth={2.5}
+                pointerLength={8}
+                pointerWidth={8}
+              />
+              <Text
+                x={anchorX - massWidth / 2 - 115}
+                y={massTopY + 14}
+                width={90}
+                align="right"
+                text={`F_r = ${formatForceN(result.restoringForceN)}`}
+                fontSize={11}
+                fontStyle="bold"
+                fill="#15803d"
+              />
             </>
           )}
         </Layer>
