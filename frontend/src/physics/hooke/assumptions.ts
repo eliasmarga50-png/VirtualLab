@@ -12,12 +12,14 @@ export const IDEAL_SPRING_ASSUMPTIONS: readonly IdealSpringAssumption[] = [
   {
     id: 'linear-elasticity',
     title: 'Linear Elastic Behavior',
-    description: 'Spring stiffness k remains constant throughout the linear elastic operating range.',
+    description:
+      'Spring stiffness k remains constant throughout the linear elastic operating range.',
   },
   {
     id: 'no-damping',
     title: 'Static Equilibrium Without Damping Loss',
-    description: 'Equilibrium extension is measured once the spring settles without internal hysteresis.',
+    description:
+      'Equilibrium extension is measured once the spring settles without internal hysteresis.',
   },
   {
     id: 'vertical-loading',
