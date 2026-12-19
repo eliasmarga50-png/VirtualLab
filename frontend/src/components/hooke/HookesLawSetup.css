@@ -87,4 +87,10 @@
   .hooke-setup-grid {
     grid-template-columns: 1fr;
   }
+
+  .hooke-workspace .control-btn,
+  .hooke-workspace .preset-select,
+  .hooke-workspace .numeric-input {
+    min-height: 44px;
+  }
 }
