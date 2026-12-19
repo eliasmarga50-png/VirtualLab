@@ -51,10 +51,7 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const dimensions = useMemo(
-    () => getResponsiveSpringCanvasSize(viewportWidth),
-    [viewportWidth]
-  );
+  const dimensions = useMemo(() => getResponsiveSpringCanvasSize(viewportWidth), [viewportWidth]);
 
   const params = useMemo(
     () => ({
@@ -156,8 +153,9 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
           <div className="hooke-canvas-header">
             <h2>{meta.title} Apparatus</h2>
             <span className="app-subtitle" role="status" aria-live="polite">
-              State: {transition.status.toUpperCase()} | x = {formatExtensionM(liveResult.extensionM)}{' '}
-              | Reduced Motion: {reducedMotion ? 'ON' : 'OFF'}
+              State: {transition.status.toUpperCase()} | x ={' '}
+              {formatExtensionM(liveResult.extensionM)} | Reduced Motion:{' '}
+              {reducedMotion ? 'ON' : 'OFF'}
             </span>
           </div>
 
@@ -186,7 +184,8 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
             <li>
               <span>Extension (x)</span>
               <strong>
-                {formatExtensionM(liveResult.extensionM)} ({formatExtensionCm(liveResult.extensionM)})
+                {formatExtensionM(liveResult.extensionM)} (
+                {formatExtensionCm(liveResult.extensionM)})
               </strong>
             </li>
           </ul>
