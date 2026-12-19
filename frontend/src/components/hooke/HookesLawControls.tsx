@@ -4,18 +4,22 @@ import { NumericParameterInput } from '../controls/NumericParameterInput';
 export interface HookesLawControlsProps {
   stiffnessNm: number;
   appliedForceN: number;
+  massKg: number;
   loadingMode: SpringLoadingMode;
   onChangeStiffness: (stiffnessNm: number) => void;
   onChangeAppliedForce: (forceN: number) => void;
+  onChangeMass: (massKg: number) => void;
   onChangeLoadingMode: (mode: SpringLoadingMode) => void;
 }
 
 export function HookesLawControls({
   stiffnessNm,
   appliedForceN,
+  massKg,
   loadingMode,
   onChangeStiffness,
   onChangeAppliedForce,
+  onChangeMass,
   onChangeLoadingMode,
 }: HookesLawControlsProps) {
   return (
@@ -49,7 +53,7 @@ export function HookesLawControls({
         </select>
       </div>
 
-      {loadingMode === 'force' && (
+      {loadingMode === 'force' ? (
         <div className="control-group">
           <div className="control-header">
             <label htmlFor="spring-force-number">Applied Force F (N)</label>
@@ -62,6 +66,22 @@ export function HookesLawControls({
               max={SPRING_BOUNDS.appliedForceMaxN}
               step={1}
               onChange={onChangeAppliedForce}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="control-group">
+          <div className="control-header">
+            <label htmlFor="spring-mass-number">Attached Mass m (kg)</label>
+            <NumericParameterInput
+              id="spring-mass-number"
+              label="Attached Mass"
+              unit="kg"
+              value={massKg}
+              min={SPRING_BOUNDS.massMinKg}
+              max={SPRING_BOUNDS.massMaxKg}
+              step={0.1}
+              onChange={onChangeMass}
             />
           </div>
         </div>
