@@ -25,7 +25,8 @@ export function HookesLawMeasurementCards({ result }: HookesLawMeasurementCardsP
         <span className="instrument-label">Spring Extension (x)</span>
         <strong className="instrument-value">{formatExtensionM(result.extensionM)}</strong>
         <span className="instrument-subvalue">
-          {formatExtensionCm(result.extensionM)} (L = {formatExtensionM(result.equilibriumPositionM)})
+          {formatExtensionCm(result.extensionM)} (L ={' '}
+          {formatExtensionM(result.equilibriumPositionM)})
         </span>
       </div>
 
