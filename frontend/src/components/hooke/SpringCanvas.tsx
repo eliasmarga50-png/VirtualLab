@@ -1,18 +1,17 @@
 import { Arrow, Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
 import { formatExtensionM, formatForceN, type HookesLawResult } from '../../physics/hooke';
-import {
-  computeSpringCanvasGeometry,
-  type SpringCanvasDimensions,
-} from './springCoordinates';
+import { computeSpringCanvasGeometry, type SpringCanvasDimensions } from './springCoordinates';
 
 export interface SpringCanvasProps {
   result: HookesLawResult;
   dimensions: SpringCanvasDimensions;
+  isLoaded?: boolean;
 }
 
-export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
+export function SpringCanvas({ result, dimensions, isLoaded = true }: SpringCanvasProps) {
   const geom = computeSpringCanvasGeometry(result, dimensions);
   const { anchorX, anchorY, naturalBottomY, loadedBottomY, massTopY, massWidth, massHeight } = geom;
+  const loadedActive = isLoaded && result.appliedForceN > 0;
 
   return (
     <div
@@ -33,7 +32,14 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
             cornerRadius={4}
             fill="#334155"
           />
-          <Circle x={anchorX} y={anchorY} radius={5} fill="#1d4ed8" stroke="#0f172a" strokeWidth={1.5} />
+          <Circle
+            x={anchorX}
+            y={anchorY}
+            radius={5}
+            fill="#1d4ed8"
+            stroke="#0f172a"
+            strokeWidth={1.5}
+          />
           <Text
             x={anchorX - 90}
             y={anchorY - 40}
@@ -96,7 +102,11 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
           />
 
           {/* Hook connecting spring end to attached mass */}
-          <Line points={[anchorX, loadedBottomY, anchorX, massTopY]} stroke="#1e293b" strokeWidth={2.5} />
+          <Line
+            points={[anchorX, loadedBottomY, anchorX, massTopY]}
+            stroke="#1e293b"
+            strokeWidth={2.5}
+          />
           <Circle x={anchorX} y={loadedBottomY} radius={4} fill="#1e293b" />
 
           {/* Attached mass block */}
@@ -106,7 +116,7 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
             width={massWidth}
             height={massHeight}
             cornerRadius={6}
-            fill="#1d4ed8"
+            fill={loadedActive ? '#1d4ed8' : '#94a3b8'}
             stroke="#0f172a"
             strokeWidth={2}
           />
@@ -115,8 +125,8 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
             y={massTopY + massHeight / 2 - 7}
             width={massWidth}
             align="center"
-            text="Load"
-            fontSize={12}
+            text={loadedActive ? 'Loaded' : 'Unloaded'}
+            fontSize={11}
             fontStyle="bold"
             fill="#ffffff"
           />
