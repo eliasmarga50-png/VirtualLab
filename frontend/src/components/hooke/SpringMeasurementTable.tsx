@@ -9,9 +9,10 @@ import {
 
 export interface SpringMeasurementTableProps {
   records: readonly SpringMeasurementRecord[];
+  onDelete?: (id: string) => void;
 }
 
-export function SpringMeasurementTable({ records }: SpringMeasurementTableProps) {
+export function SpringMeasurementTable({ records, onDelete }: SpringMeasurementTableProps) {
   if (records.length === 0) {
     return (
       <p className="data-empty">
@@ -32,6 +33,7 @@ export function SpringMeasurementTable({ records }: SpringMeasurementTableProps)
             <th scope="col">Extension (cm)</th>
             <th scope="col">Set k (N/m)</th>
             <th scope="col">Calc k = F/x</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -45,6 +47,16 @@ export function SpringMeasurementTable({ records }: SpringMeasurementTableProps)
                 <td>{formatExtensionCm(record.extensionM)}</td>
                 <td>{formatStiffnessNm(record.stiffnessNm)}</td>
                 <td>{calcK !== null ? formatStiffnessNm(calcK) : '—'}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="table-delete-btn"
+                    aria-label={`Delete spring measurement ${index + 1}`}
+                    onClick={() => onDelete?.(record.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
               </tr>
             );
           })}

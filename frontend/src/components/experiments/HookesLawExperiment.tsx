@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   createSpringMeasurementRecord,
+  deleteSpringMeasurementById,
   type SpringMeasurementRecord,
 } from '../../data/hookeMeasurements';
 import { getExperimentMetadata } from '../../experiments/registry';
@@ -203,6 +204,17 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
             >
               Record Measurement
             </button>
+            <button
+              type="button"
+              className="control-btn control-btn-secondary"
+              disabled={measurements.length === 0}
+              onClick={() => {
+                setMeasurements([]);
+                setRecordError(null);
+              }}
+            >
+              Clear Data
+            </button>
           </div>
         </div>
 
@@ -214,7 +226,10 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
           </div>
         )}
 
-        <SpringMeasurementTable records={measurements} />
+        <SpringMeasurementTable
+          records={measurements}
+          onDelete={(id) => setMeasurements((prev) => deleteSpringMeasurementById(prev, id))}
+        />
       </section>
     </section>
   );
