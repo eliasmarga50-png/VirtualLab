@@ -132,12 +132,16 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
           <div className="hooke-canvas-header">
             <h2>{meta.title} Apparatus</h2>
             <span className="app-subtitle" role="status" aria-live="polite">
-              x = {formatExtensionM(liveResult.extensionM)} | Reduced Motion:{' '}
-              {reducedMotion ? 'ON' : 'OFF'}
+              State: {transition.status.toUpperCase()} | x = {formatExtensionM(liveResult.extensionM)}{' '}
+              | Reduced Motion: {reducedMotion ? 'ON' : 'OFF'}
             </span>
           </div>
 
-          <SpringCanvas result={liveResult} dimensions={dimensions} />
+          <SpringCanvas
+            result={liveResult}
+            dimensions={dimensions}
+            isLoaded={transition.status !== 'unloaded'}
+          />
         </div>
 
         <aside className="hooke-info-card" aria-label="Spring setup parameters">
