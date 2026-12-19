@@ -1,4 +1,4 @@
-import { Circle, Layer, Rect, Stage, Text } from 'react-konva';
+import { Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
 import type { SpringCanvasDimensions } from './springCoordinates';
 
 export interface SpringCanvasProps {
@@ -33,6 +33,14 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
             text="Fixed Spring Support"
             fontSize={12}
             fill="#475569"
+          />
+
+          {/* Vertical spring body */}
+          <Line
+            points={[anchorX, anchorY, anchorX, anchorY + 140]}
+            stroke="#0f766e"
+            strokeWidth={3}
+            lineCap="round"
           />
         </Layer>
       </Stage>
