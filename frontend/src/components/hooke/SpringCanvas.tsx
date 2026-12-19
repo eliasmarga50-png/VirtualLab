@@ -1,5 +1,5 @@
-import { Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
-import { formatExtensionM, type HookesLawResult } from '../../physics/hooke';
+import { Arrow, Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
+import { formatExtensionM, formatForceN, type HookesLawResult } from '../../physics/hooke';
 import {
   computeSpringCanvasGeometry,
   type SpringCanvasDimensions,
@@ -120,6 +120,33 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
             fontStyle="bold"
             fill="#ffffff"
           />
+
+          {/* Downward applied force vector */}
+          {result.appliedForceN > 0 && (
+            <>
+              <Arrow
+                points={[
+                  anchorX + massWidth / 2 + 18,
+                  massTopY + 4,
+                  anchorX + massWidth / 2 + 18,
+                  massTopY + 44,
+                ]}
+                stroke="#dc2626"
+                fill="#dc2626"
+                strokeWidth={2.5}
+                pointerLength={8}
+                pointerWidth={8}
+              />
+              <Text
+                x={anchorX + massWidth / 2 + 28}
+                y={massTopY + 14}
+                text={`F = ${formatForceN(result.appliedForceN)}`}
+                fontSize={11}
+                fontStyle="bold"
+                fill="#dc2626"
+              />
+            </>
+          )}
         </Layer>
       </Stage>
     </div>
