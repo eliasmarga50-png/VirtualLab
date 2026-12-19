@@ -43,6 +43,10 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
             lineCap="round"
           />
 
+          {/* Hook connecting spring end to attached mass */}
+          <Line points={[anchorX, anchorY + 140, anchorX, anchorY + 152]} stroke="#1e293b" strokeWidth={2.5} />
+          <Circle x={anchorX} y={anchorY + 140} radius={4} fill="#1e293b" />
+
           {/* Attached mass block */}
           <Rect
             x={anchorX - 28}
