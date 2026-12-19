@@ -22,7 +22,12 @@ export function calculateVerticalEquilibriumPosition(
   naturalLengthM: number,
   extensionM: number
 ): number {
-  if (!Number.isFinite(naturalLengthM) || !Number.isFinite(extensionM) || naturalLengthM <= 0 || extensionM < 0) {
+  if (
+    !Number.isFinite(naturalLengthM) ||
+    !Number.isFinite(extensionM) ||
+    naturalLengthM <= 0 ||
+    extensionM < 0
+  ) {
     throw new RangeError('Natural length must be positive and extension non-negative.');
   }
   return naturalLengthM + extensionM;
