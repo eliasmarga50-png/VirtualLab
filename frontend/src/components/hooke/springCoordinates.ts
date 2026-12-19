@@ -1,3 +1,5 @@
+import type { HookesLawResult } from '../../physics/hooke';
+
 export interface SpringCanvasDimensions {
   width: number;
   height: number;
@@ -41,6 +43,34 @@ export function buildSpringCoilPoints(
 
   points.push(anchorX, bottomY);
   return points;
+}
+
+const ANCHOR_TOP_PX = 48;
+const MASS_WIDTH_PX = 56;
+const MASS_HEIGHT_PX = 42;
+const HOOK_GAP_PX = 12;
+
+export function computeSpringCanvasGeometry(
+  result: HookesLawResult,
+  dimensions: SpringCanvasDimensions
+): SpringCanvasGeometry {
+  const anchorX = dimensions.width / 2;
+  const anchorY = ANCHOR_TOP_PX;
+  const pixelsPerMeter = 220;
+  const naturalBottomY = anchorY + result.naturalLengthM * pixelsPerMeter;
+  const loadedBottomY = naturalBottomY + result.extensionM * pixelsPerMeter;
+  const massTopY = loadedBottomY + HOOK_GAP_PX;
+
+  return {
+    anchorX,
+    anchorY,
+    naturalBottomY,
+    loadedBottomY,
+    massTopY,
+    massWidth: MASS_WIDTH_PX,
+    massHeight: MASS_HEIGHT_PX,
+    coilPoints: buildSpringCoilPoints(anchorX, anchorY, loadedBottomY),
+  };
 }
 
 export function getResponsiveSpringCanvasSize(viewportWidth: number): SpringCanvasDimensions {
