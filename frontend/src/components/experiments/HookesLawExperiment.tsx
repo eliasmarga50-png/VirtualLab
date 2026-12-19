@@ -9,6 +9,8 @@ import {
   formatStiffnessNm,
   SPRING_STANDARD_GRAVITY_MS2,
 } from '../../physics/hooke';
+import { SpringCanvas } from '../hooke/SpringCanvas';
+import { getResponsiveSpringCanvasSize } from '../hooke/springCoordinates';
 
 const PRESET_STIFFNESS_NM = [25, 50, 100, 150] as const;
 const PRESET_FORCES_N = [0, 5, 10, 20, 30] as const;
@@ -41,6 +43,8 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
               {reducedMotion ? 'ON' : 'OFF'}
             </span>
           </div>
+
+          <SpringCanvas result={result} dimensions={getResponsiveSpringCanvasSize(1024)} />
         </div>
 
         <aside className="hooke-info-card" aria-label="Spring setup parameters">
