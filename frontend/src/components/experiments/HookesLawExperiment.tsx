@@ -11,6 +11,7 @@ import {
 } from '../../physics/hooke';
 import { SpringCanvas } from '../hooke/SpringCanvas';
 import { getResponsiveSpringCanvasSize } from '../hooke/springCoordinates';
+import '../hooke/HookesLawSetup.css';
 
 const PRESET_STIFFNESS_NM = [25, 50, 100, 150] as const;
 const PRESET_FORCES_N = [0, 5, 10, 20, 30] as const;
