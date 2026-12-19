@@ -42,6 +42,28 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
             strokeWidth={3}
             lineCap="round"
           />
+
+          {/* Attached mass block */}
+          <Rect
+            x={anchorX - 28}
+            y={anchorY + 152}
+            width={56}
+            height={42}
+            cornerRadius={6}
+            fill="#1d4ed8"
+            stroke="#0f172a"
+            strokeWidth={2}
+          />
+          <Text
+            x={anchorX - 28}
+            y={anchorY + 166}
+            width={56}
+            align="center"
+            text="Load"
+            fontSize={12}
+            fontStyle="bold"
+            fill="#ffffff"
+          />
         </Layer>
       </Stage>
     </div>
