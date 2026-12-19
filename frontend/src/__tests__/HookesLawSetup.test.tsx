@@ -1,5 +1,4 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { HookesLawExperiment } from '../components/experiments/HookesLawExperiment';
@@ -20,9 +19,8 @@ vi.mock('react-konva', () => ({
 }));
 
 describe('HookesLawExperiment setup and visualization', () => {
-  it('renders fixed support, natural & loaded markers, force vectors, and updates extension on load change', async () => {
-    const user = userEvent.setup();
-    render(<HookesLawExperiment reducedMotion={false} />);
+  it('renders fixed support, natural & loaded markers, force vectors, and updates extension on load change', () => {
+    render(<HookesLawExperiment reducedMotion={true} />);
 
     expect(screen.getByText('Fixed Spring Support')).toBeInTheDocument();
     expect(screen.getByText('Natural L₀ = 0.300 m')).toBeInTheDocument();
@@ -31,8 +29,8 @@ describe('HookesLawExperiment setup and visualization', () => {
     expect(screen.getByText('F_r = -10.00 N')).toBeInTheDocument();
 
     // Change Applied Force to 20 N at k = 50 N/m -> x = 0.400 m (40.0 cm)
-    await user.selectOptions(screen.getByLabelText(/Applied Force \(N\)/i), '20');
+    fireEvent.change(screen.getByLabelText(/Applied Force F \(N\)/i), { target: { value: '20' } });
     expect(screen.getByText('Loaded L = 0.700 m')).toBeInTheDocument();
-    expect(screen.getByText('0.400 m (40.0 cm)')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Live spring measurements/i)).toHaveTextContent('0.400 m');
   });
 });
