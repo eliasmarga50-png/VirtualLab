@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import {
+  createSpringMeasurementRecord,
+  type SpringMeasurementRecord,
+} from '../../data/hookeMeasurements';
 import { getExperimentMetadata } from '../../experiments/registry';
 import type { ExperimentEntryProps } from '../../experiments/types';
 import { useSpringLoadingTransition } from '../../hooks/useSpringLoadingTransition';
@@ -14,6 +18,7 @@ import {
   type SpringLoadingMode,
 } from '../../physics/hooke';
 import { HookesLawControls } from '../hooke/HookesLawControls';
+import { HookesLawMeasurementCards } from '../hooke/HookesLawMeasurementCards';
 import '../hooke/HookesLawSetup.css';
 import { SpringCanvas } from '../hooke/SpringCanvas';
 import { getResponsiveSpringCanvasSize } from '../hooke/springCoordinates';
@@ -30,6 +35,8 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
   const [massKg, setMassKg] = useState<number>(DEFAULT_MASS_KG);
   const [loadingMode, setLoadingMode] = useState<SpringLoadingMode>('force');
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [measurements, setMeasurements] = useState<SpringMeasurementRecord[]>([]);
+  const [recordError, setRecordError] = useState<string | null>(null);
   const [viewportWidth, setViewportWidth] = useState<number>(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1024
   );
@@ -95,6 +102,21 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
     setMassKg(DEFAULT_MASS_KG);
     setLoadingMode('force');
     setValidationError(null);
+    setRecordError(null);
+  }
+
+  function handleRecordMeasurement() {
+    const attempt = createSpringMeasurementRecord(
+      liveResult,
+      loadingMode,
+      transition.status === 'loaded'
+    );
+    if (attempt.error || !attempt.record) {
+      setRecordError(attempt.error);
+      return;
+    }
+    setRecordError(null);
+    setMeasurements((prev) => [...prev, attempt.record!]);
   }
 
   return (
@@ -168,6 +190,29 @@ export function HookesLawExperiment({ reducedMotion }: ExperimentEntryProps) {
           </ul>
         </aside>
       </div>
+
+      <section className="data-panel" aria-label="Hooke's Law measurements">
+        <div className="data-header">
+          <h2>Force–Extension Measurements ({measurements.length})</h2>
+          <div className="data-actions">
+            <button
+              type="button"
+              className="control-btn control-btn-active"
+              onClick={handleRecordMeasurement}
+            >
+              Record Measurement
+            </button>
+          </div>
+        </div>
+
+        <HookesLawMeasurementCards result={liveResult} />
+
+        {recordError && (
+          <div className="control-feedback control-feedback-warning" role="alert">
+            {recordError}
+          </div>
+        )}
+      </section>
     </section>
   );
 }
