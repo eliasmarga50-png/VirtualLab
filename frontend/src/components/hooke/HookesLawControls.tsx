@@ -1,4 +1,8 @@
-import { SPRING_BOUNDS, type SpringLoadingMode } from '../../physics/hooke';
+import {
+  SPRING_BOUNDS,
+  type HookesLawValidationResult,
+  type SpringLoadingMode,
+} from '../../physics/hooke';
 import { NumericParameterInput } from '../controls/NumericParameterInput';
 
 export interface HookesLawControlsProps {
@@ -7,6 +11,8 @@ export interface HookesLawControlsProps {
   massKg: number;
   loadingMode: SpringLoadingMode;
   disabled?: boolean;
+  validationError?: string | null;
+  validation?: HookesLawValidationResult;
   onChangeStiffness: (stiffnessNm: number) => void;
   onChangeAppliedForce: (forceN: number) => void;
   onChangeMass: (massKg: number) => void;
