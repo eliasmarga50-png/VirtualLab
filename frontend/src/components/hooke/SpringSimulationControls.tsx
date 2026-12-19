@@ -6,6 +6,7 @@ export interface SpringSimulationControlsProps {
   onApplyLoad: () => void;
   onPause: () => void;
   onResume: () => void;
+  onReset: () => void;
 }
 
 export function SpringSimulationControls({
@@ -14,6 +15,7 @@ export function SpringSimulationControls({
   onApplyLoad,
   onPause,
   onResume,
+  onReset,
 }: SpringSimulationControlsProps) {
   return (
     <div className="controls-actions">
@@ -42,6 +44,9 @@ export function SpringSimulationControls({
           Resume
         </button>
       )}
+      <button type="button" className="control-btn control-btn-secondary" onClick={onReset}>
+        Reset
+      </button>
     </div>
   );
 }
