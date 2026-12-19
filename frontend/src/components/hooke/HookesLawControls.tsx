@@ -26,14 +26,19 @@ export function HookesLawControls({
   massKg,
   loadingMode,
   disabled = false,
+  validationError = null,
+  validation,
   onChangeStiffness,
   onChangeAppliedForce,
   onChangeMass,
   onChangeLoadingMode,
   onValidationError,
 }: HookesLawControlsProps) {
+  const errorMessages = validationError ? [validationError] : (validation?.errors ?? []);
+
   return (
-    <div className="controls-grid">
+    <div className="pendulum-controls-wrapper">
+      <div className="controls-grid">
       <div className="control-group">
         <div className="control-header">
           <label htmlFor="spring-stiffness-slider">Spring Stiffness k (N/m)</label>
@@ -157,6 +162,19 @@ export function HookesLawControls({
           </div>
         </div>
       )}
+    </div>
+
+      {errorMessages.map((err) => (
+        <div key={err} className="control-feedback control-feedback-error" role="alert">
+          {err}
+        </div>
+      ))}
+
+      {validation?.warnings.map((warning) => (
+        <div key={warning} className="control-feedback control-feedback-warning" role="alert">
+          {warning}
+        </div>
+      ))}
     </div>
   );
 }
