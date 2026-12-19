@@ -9,6 +9,7 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
   const anchorX = dimensions.width / 2;
   const anchorY = 48;
   const naturalBottomY = anchorY + 90;
+  const loadedBottomY = anchorY + 140;
 
   return (
     <div className="hooke-canvas-stage" role="img" aria-label="Hooke's Law vertical spring setup">
@@ -51,6 +52,23 @@ export function SpringCanvas({ dimensions }: SpringCanvasProps) {
             text="Natural L₀"
             fontSize={11}
             fill="#475569"
+          />
+
+          {/* Loaded equilibrium position marker */}
+          <Line
+            points={[anchorX - 110, loadedBottomY, anchorX + 110, loadedBottomY]}
+            stroke="#0f766e"
+            strokeWidth={1.5}
+            dash={[4, 4]}
+          />
+          <Text
+            x={anchorX - 150}
+            y={loadedBottomY + 4}
+            width={110}
+            align="left"
+            text="Equilibrium L"
+            fontSize={11}
+            fill="#0f766e"
           />
 
           {/* Vertical spring body */}
