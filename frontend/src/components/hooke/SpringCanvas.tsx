@@ -1,0 +1,41 @@
+import { Circle, Layer, Rect, Stage, Text } from 'react-konva';
+import type { SpringCanvasDimensions } from './springCoordinates';
+
+export interface SpringCanvasProps {
+  dimensions: SpringCanvasDimensions;
+}
+
+export function SpringCanvas({ dimensions }: SpringCanvasProps) {
+  const anchorX = dimensions.width / 2;
+  const anchorY = 48;
+
+  return (
+    <div className="hooke-canvas-stage" role="img" aria-label="Hooke's Law vertical spring setup">
+      <Stage width={dimensions.width} height={dimensions.height}>
+        <Layer>
+          <Rect x={0} y={0} width={dimensions.width} height={dimensions.height} fill="#f8fafc" />
+
+          {/* Fixed overhead mounting support */}
+          <Rect
+            x={anchorX - 90}
+            y={anchorY - 22}
+            width={180}
+            height={14}
+            cornerRadius={4}
+            fill="#334155"
+          />
+          <Circle x={anchorX} y={anchorY} radius={5} fill="#1d4ed8" stroke="#0f172a" strokeWidth={1.5} />
+          <Text
+            x={anchorX - 90}
+            y={anchorY - 40}
+            width={180}
+            align="center"
+            text="Fixed Spring Support"
+            fontSize={12}
+            fill="#475569"
+          />
+        </Layer>
+      </Stage>
+    </div>
+  );
+}
