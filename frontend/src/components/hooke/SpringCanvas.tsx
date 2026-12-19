@@ -1,6 +1,9 @@
 import { Circle, Layer, Line, Rect, Stage, Text } from 'react-konva';
 import { formatExtensionM, type HookesLawResult } from '../../physics/hooke';
-import { buildSpringCoilPoints, type SpringCanvasDimensions } from './springCoordinates';
+import {
+  computeSpringCanvasGeometry,
+  type SpringCanvasDimensions,
+} from './springCoordinates';
 
 export interface SpringCanvasProps {
   result: HookesLawResult;
@@ -8,13 +11,15 @@ export interface SpringCanvasProps {
 }
 
 export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
-  const anchorX = dimensions.width / 2;
-  const anchorY = 48;
-  const naturalBottomY = anchorY + 90;
-  const loadedBottomY = anchorY + 140;
+  const geom = computeSpringCanvasGeometry(result, dimensions);
+  const { anchorX, anchorY, naturalBottomY, loadedBottomY, massTopY, massWidth, massHeight } = geom;
 
   return (
-    <div className="hooke-canvas-stage" role="img" aria-label="Hooke's Law vertical spring setup">
+    <div
+      className="hooke-canvas-stage"
+      role="img"
+      aria-label={`Vertical spring extended by ${formatExtensionM(result.extensionM)}`}
+    >
       <Stage width={dimensions.width} height={dimensions.height}>
         <Layer>
           <Rect x={0} y={0} width={dimensions.width} height={dimensions.height} fill="#f8fafc" />
@@ -49,7 +54,7 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
           <Text
             x={anchorX - 150}
             y={naturalBottomY - 16}
-            width={110}
+            width={120}
             align="left"
             text={`Natural L₀ = ${formatExtensionM(result.naturalLengthM)}`}
             fontSize={11}
@@ -83,7 +88,7 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
 
           {/* Vertical spring coil */}
           <Line
-            points={buildSpringCoilPoints(anchorX, anchorY, loadedBottomY)}
+            points={geom.coilPoints}
             stroke="#0f766e"
             strokeWidth={2.5}
             lineCap="round"
@@ -91,24 +96,24 @@ export function SpringCanvas({ result, dimensions }: SpringCanvasProps) {
           />
 
           {/* Hook connecting spring end to attached mass */}
-          <Line points={[anchorX, anchorY + 140, anchorX, anchorY + 152]} stroke="#1e293b" strokeWidth={2.5} />
-          <Circle x={anchorX} y={anchorY + 140} radius={4} fill="#1e293b" />
+          <Line points={[anchorX, loadedBottomY, anchorX, massTopY]} stroke="#1e293b" strokeWidth={2.5} />
+          <Circle x={anchorX} y={loadedBottomY} radius={4} fill="#1e293b" />
 
           {/* Attached mass block */}
           <Rect
-            x={anchorX - 28}
-            y={anchorY + 152}
-            width={56}
-            height={42}
+            x={anchorX - massWidth / 2}
+            y={massTopY}
+            width={massWidth}
+            height={massHeight}
             cornerRadius={6}
             fill="#1d4ed8"
             stroke="#0f172a"
             strokeWidth={2}
           />
           <Text
-            x={anchorX - 28}
-            y={anchorY + 166}
-            width={56}
+            x={anchorX - massWidth / 2}
+            y={massTopY + massHeight / 2 - 7}
+            width={massWidth}
             align="center"
             text="Load"
             fontSize={12}
