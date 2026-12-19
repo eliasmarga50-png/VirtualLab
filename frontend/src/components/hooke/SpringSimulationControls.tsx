@@ -4,12 +4,16 @@ export interface SpringSimulationControlsProps {
   status: SpringLoadingStatus;
   canApply?: boolean;
   onApplyLoad: () => void;
+  onPause: () => void;
+  onResume: () => void;
 }
 
 export function SpringSimulationControls({
   status,
   canApply = true,
   onApplyLoad,
+  onPause,
+  onResume,
 }: SpringSimulationControlsProps) {
   return (
     <div className="controls-actions">
@@ -21,6 +25,21 @@ export function SpringSimulationControls({
           onClick={onApplyLoad}
         >
           Apply Load
+        </button>
+      )}
+      {status === 'loading' && (
+        <button type="button" className="control-btn control-btn-warning" onClick={onPause}>
+          Pause
+        </button>
+      )}
+      {status === 'paused' && (
+        <button
+          type="button"
+          className="control-btn control-btn-success"
+          disabled={!canApply}
+          onClick={onResume}
+        >
+          Resume
         </button>
       )}
     </div>
